@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librarian Login — Library Management System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.08fr 1fr;
+            background: #fdfbf7;
+            color: #1c2e22;
+        }
+        .art-panel {
+            background: linear-gradient(155deg, #0d331f 0%, #174d2e 55%, #236841 100%);
+            color: #fefce8;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .art-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(250, 204, 21, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            color: #fde047;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            width: fit-content;
+        }
+        .art-copy h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 36px;
+            line-height: 1.2;
+            margin: 22px 0 12px;
+        }
+        .art-copy p {
+            color: #d1fae5;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 440px;
+        }
+        .art-svg {
+            margin: 24px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .art-footer {
+            font-size: 13px;
+            color: #a7f3d0;
+        }
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 28px;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border: 1px solid #e5e0d5;
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 20px 45px rgba(13, 51, 31, 0.08);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #174d2e;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .login-box h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 28px;
+            color: #0d331f;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .errorlist {
+            list-style: none;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        .field { margin-bottom: 18px; }
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e3a28;
+            margin-bottom: 7px;
+        }
+        .field input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #d6d3c9;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #fdfcf9;
+            transition: border-color 0.2s;
+        }
+        .field input:focus {
+            outline: none;
+            border-color: #174d2e;
+            background: #ffffff;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0d331f 0%, #1e633b 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .submit-btn:hover { opacity: 0.94; }
+        .alt-links {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #ece7dc;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 13px;
+        }
+        .alt-links a { color: #174d2e; font-weight: 600; text-decoration: none; }
+        .switch-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #f3f0e6;
+            color: #334155 !important;
+            font-size: 12px;
+        }
+        @media (max-width: 860px) {
+            body { grid-template-columns: 1fr; }
+            .art-panel { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <section class="art-panel">
+        <div>
+            <span class="art-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.5 6.4 19.5l1.1-6.3L3 8.9 9 8l3-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                Chief Librarian Workspace
+            </span>
+            <div class="art-copy">
+                <h1>Curate the Library Archive</h1>
+                <p>Manage book collections, monitor circulation health, oversee student and staff records, and review financial reports from one classic command center.</p>
+            </div>
+        </div>
+
+        <div class="art-svg">
+            <svg viewBox="0 0 360 230" width="340" height="220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Librarian heritage bookshelf SVG">
+                <rect x="28" y="24" width="304" height="176" rx="14" fill="#0a2617" stroke="#eab308" stroke-width="2" stroke-opacity="0.45"/>
+                <rect x="44" y="102" width="272" height="8" rx="4" fill="#d4a017"/>
+                <rect x="44" y="176" width="272" height="8" rx="4" fill="#d4a017"/>
+                <!-- Top shelf books -->
+                <rect x="56" y="42" width="24" height="60" rx="3" fill="#fef3c7"/>
+                <rect x="84" y="36" width="28" height="66" rx="3" fill="#86efac"/>
+                <rect x="116" y="48" width="20" height="54" rx="3" fill="#fcd34d"/>
+                <rect x="140" y="38" width="26" height="64" rx="3" fill="#a7f3d0"/>
+                <path d="M172 102 L188 42 L210 48 L194 102 Z" fill="#fde68a"/>
+                <!-- Brass lamp -->
+                <path d="M242 64 C242 46 286 46 286 64 Z" fill="#facc15"/>
+                <rect x="262" y="64" width="5" height="32" fill="#eab308"/>
+                <rect x="248" y="94" width="32" height="8" rx="4" fill="#ca8a04"/>
+                <!-- Bottom shelf books + ledger -->
+                <rect x="56" y="120" width="28" height="56" rx="3" fill="#6ee7b7"/>
+                <rect x="88" y="114" width="22" height="62" rx="3" fill="#fef08a"/>
+                <rect x="114" y="126" width="26" height="50" rx="3" fill="#bbf7d0"/>
+                <rect x="156" y="132" width="108" height="44" rx="6" fill="#fdfbf7"/>
+                <rect x="168" y="142" width="40" height="5" rx="2" fill="#14532d"/>
+                <rect x="168" y="152" width="84" height="4" rx="2" fill="#94a3b8"/>
+                <rect x="168" y="161" width="66" height="4" rx="2" fill="#94a3b8"/>
+                <circle cx="294" cy="148" r="18" fill="#14532d" stroke="#facc15" stroke-width="2.5"/>
+                <path d="M287 148 L292 153 L302 142" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <p class="art-footer">Authenticated Librarian Portal · Library Management System</p>
+    </section>
+
+    <section class="form-panel">
+        <div class="login-box">
+            <a class="back-link" href="{% url 'portal_select' %}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                All Login Portals
+            </a>
+
+            <h2>Librarian Sign In</h2>
+            <p class="subtitle">Access the classic Librarian command dashboard.</p>
+
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+                <div class="field">
+                    <label for="id_username">Librarian Username</label>
+                    {{ form.username }}
+                </div>
+                <div class="field">
+                    <label for="id_password">Password</label>
+                    {{ form.password }}
+                </div>
+                <button type="submit" class="submit-btn">Sign In to Librarian Dashboard</button>
+            </form>
+
+            <div class="alt-links">
+                <span>New librarian? <a href="{% url 'role_register' 'librarian' %}">Register a Librarian account</a></span>
+                <div class="switch-pills">
+                    <a class="pill" href="{% url 'role_login' 'staff' %}">Switch to Staff Login</a>
+                    <a class="pill" href="{% url 'role_login' 'student' %}">Switch to Student Login</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+

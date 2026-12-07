@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register {{ portal.label }} Account — Library Management System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 18px;
+        }
+        body.theme-librarian { background: linear-gradient(135deg, #0d331f 0%, #1e5b3a 100%); }
+        body.theme-staff { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); }
+        body.theme-student { background: linear-gradient(135deg, #5b21b6 0%, #ea580c 100%); }
+
+        .card {
+            width: 100%;
+            max-width: 560px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 34px 32px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.25);
+        }
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .role-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .theme-librarian .role-pill { background: #dcfce7; color: #14532d; }
+        .theme-staff .role-pill { background: #e0f2fe; color: #075985; }
+        .theme-student .role-pill { background: #ede9fe; color: #5b21b6; }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .header-flex h1 { font-size: 24px; color: #0f172a; }
+        .header-flex p { font-size: 13px; color: #64748b; margin-top: 3px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .field { margin-bottom: 14px; }
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+        .field input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #f8fafc;
+        }
+        .field input:focus { outline: none; border-color: #0f172a; background: #fff; }
+        .errorlist {
+            list-style: none;
+            color: #b91c1c;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .theme-librarian .submit-btn { background: #14532d; }
+        .theme-staff .submit-btn { background: #0284c7; }
+        .theme-student .submit-btn { background: #6d28d9; }
+        .bottom-note {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .bottom-note a { color: #0f172a; font-weight: 700; text-decoration: none; }
+        @media (max-width: 560px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="theme-{{ portal.theme }}">
+    <div class="card">
+        <div class="top-row">
+            <a class="back-link" href="{% url 'role_login' portal.key %}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Back to {{ portal.label }} Login
+            </a>
+            <span class="role-pill">{{ portal.label }} Registration</span>
+        </div>
+
+        <div class="header-flex">
+            <svg width="52" height="52" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <rect width="56" height="56" rx="16" fill="#f1f5f9"/>
+                <circle cx="28" cy="21" r="8" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M14 43c2.5-7 8-10 14-10s11.5 3 14 10" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div>
+                <h1>Create {{ portal.label }} Account</h1>
+                <p>Register directly to access the {{ portal.label }} dashboard.</p>
+            </div>
+        </div>
+
+        <form method="POST" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="id_first_name">First Name *</label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_last_name">Last Name</label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+            </div>
+
+            {% if portal.key == 'student' %}
+            <div class="grid-2">
+                <div class="field">
+                    <label for="id_identifier">Student USN *</label>
+                    {{ form.identifier }}
+                    {{ form.identifier.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_department">Department</label>
+                    {{ form.department }}
+                    {{ form.department.errors }}
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="id_email">Email</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_phone">Phone</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+            </div>
+            {% else %}
+            <div class="grid-2">
+                <div class="field">
+                    <label for="id_username">Username *</label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_email">Email</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="id_identifier">{{ portal.id_label }}</label>
+                    {{ form.identifier }}
+                    {{ form.identifier.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_department">Department</label>
+                    {{ form.department }}
+                    {{ form.department.errors }}
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="id_phone">Phone</label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+            {% endif %}
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="id_password">Password *</label>
+                    {{ form.password }}
+                    {{ form.password.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_confirm_password">Confirm Password *</label>
+                    {{ form.confirm_password }}
+                    {{ form.confirm_password.errors }}
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Create {{ portal.label }} Account</button>
+        </form>
+
+        <p class="bottom-note">
+            Already have an account? <a href="{% url 'role_login' portal.key %}">Sign in here</a>
+        </p>
+    </div>
+</body>
+</html>
+

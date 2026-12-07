@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login — Library Management System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f3ff 0%, #fff7ed 55%, #eef2ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 18px;
+            color: #1e1b4b;
+        }
+        .card {
+            width: 100%;
+            max-width: 470px;
+            background: #ffffff;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid #ede9fe;
+            box-shadow: 0 22px 50px rgba(91, 33, 182, 0.12);
+        }
+        .hero-banner {
+            background: linear-gradient(130deg, #5b21b6 0%, #7c3aed 55%, #f97316 100%);
+            padding: 28px 28px 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .back-link {
+            color: #ede9fe;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .student-pill {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .hero-banner h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+        .hero-banner p {
+            color: #f3e8ff;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .form-body {
+            padding: 30px 32px 32px;
+        }
+        .errorlist {
+            list-style: none;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        .field { margin-bottom: 16px; }
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4c1d95;
+            margin-bottom: 6px;
+        }
+        .field input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1.5px solid #ddd6fe;
+            border-radius: 14px;
+            font-size: 15px;
+            background: #faf8ff;
+        }
+        .field input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            background: #ffffff;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #6d28d9 0%, #ea580c 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .submit-btn:hover { opacity: 0.94; }
+        .footer-links {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .footer-links a { color: #6d28d9; font-weight: 700; text-decoration: none; }
+        .switch-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .switch-pill {
+            background: #f5f3ff;
+            color: #4c1d95 !important;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="hero-banner">
+            <div class="hero-top">
+                <a class="back-link" href="{% url 'portal_select' %}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    All Portals
+                </a>
+                <span class="student-pill">Academic Hub</span>
+            </div>
+
+            <svg viewBox="0 0 280 128" width="260" height="120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Student study desk illustration">
+                <circle cx="212" cy="34" r="18" fill="#fde68a"/>
+                <path d="M212 52 L212 104" stroke="#ffedd5" stroke-width="4" stroke-linecap="round"/>
+                <rect x="194" y="102" width="36" height="8" rx="4" fill="#fdba74"/>
+                <circle cx="96" cy="44" r="16" fill="#fed7aa"/>
+                <path d="M68 84 C68 68 124 68 124 84" fill="#ddd6fe"/>
+                <path d="M74 30 L96 20 L118 30 L96 38 Z" fill="#1e1b4b"/>
+                <path d="M46 94 Q92 78 124 94 Q156 78 202 94 L198 114 Q154 98 124 114 Q94 98 50 114 Z" fill="#ffffff"/>
+                <line x1="124" y1="94" x2="124" y2="114" stroke="#a78bfa" stroke-width="2.5"/>
+                <circle cx="48" cy="34" r="4" fill="#fde68a"/>
+                <circle cx="152" cy="28" r="3.5" fill="#fed7aa"/>
+                <circle cx="164" cy="54" r="2.5" fill="#ffffff" opacity="0.8"/>
+            </svg>
+
+            <h1>Student Login</h1>
+            <p>Sign in with your USN (e.g. 1KT24IS042) to track books &amp; due dates</p>
+        </div>
+
+        <div class="form-body">
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+                <div class="field">
+                    <label for="id_username">Student USN</label>
+                    {{ form.username }}
+                </div>
+                <div class="field">
+                    <label for="id_password">Password</label>
+                    {{ form.password }}
+                </div>
+                <button type="submit" class="submit-btn">Enter Student Hub</button>
+            </form>
+
+            <div class="footer-links">
+                <div>New student? <a href="{% url 'role_register' 'student' %}">Create Student Account</a></div>
+                <div class="switch-row">
+                    <a class="switch-pill" href="{% url 'role_login' 'librarian' %}">Librarian Login</a>
+                    <a class="switch-pill" href="{% url 'role_login' 'staff' %}">Staff Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

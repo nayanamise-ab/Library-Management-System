@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management — Library Management System</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #f4f7f4; padding: 25px; color: #26382b; }
+        .container { max-width: 1120px; margin: auto; }
+        h1 { color: #164c2b; display: flex; align-items: center; gap: 10px; }
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin: 22px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+        .forms-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .form-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .field { margin-bottom: 14px; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { display: block; font-size: 13px; font-weight: 700; color: #1e3a28; margin-bottom: 5px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #ccd8ce;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fcfdfc;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #24723c;
+            background: #ffffff;
+        }
+        .errorlist { list-style: none; color: #b91c1c; font-size: 12px; margin: 4px 0 0; padding: 0; }
+        button {
+            background: #24723c;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        button:hover { background: #164c2b; }
+        .cat-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+        .cat-tag {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .genre-pill {
+            display: inline-block;
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; font-size: 14px; }
+        th, td { padding: 12px; border-bottom: 1px solid #e3e9e4; text-align: left; }
+        th { background: #164c2b; color: white; }
+        .message { background: #dff5e4; padding: 12px 16px; border-radius: 8px; color: #164c2b; margin-bottom: 14px; }
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            color: #24723c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .table-wrapper { overflow-x: auto; }
+        @media(max-width: 860px) {
+            .forms-grid, .form-2col { grid-template-columns: 1fr; }
+        }
+        @media(max-width: 600px) { body { padding: 12px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="{% url dashboard_url %}" class="back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to Dashboard
+    </a>
+
+    <h1>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#164c2b" stroke-width="2"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#164c2b" stroke-width="2"/></svg>
+        Book Management
+    </h1>
+    <p>Add books with category &amp; genre/journal options, or create new categories.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div class="forms-grid">
+        <div class="panel">
+            <h2 style="margin-bottom: 16px;">Add New Book</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_book">
+                {{ form.non_field_errors }}
+                <div class="form-2col">
+                    <div class="field">
+                        <label for="id_title">Title *</label>
+                        {{ form.title }}{{ form.title.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_author">Author *</label>
+                        {{ form.author }}{{ form.author.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_isbn">ISBN *</label>
+                        {{ form.isbn }}{{ form.isbn.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_category">Category *</label>
+                        {{ form.category }}{{ form.category.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_genre">Genre / Journal Type *</label>
+                        {{ form.genre }}{{ form.genre.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_publisher">Publisher</label>
+                        {{ form.publisher }}{{ form.publisher.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_publication_year">Publication Year</label>
+                        {{ form.publication_year }}{{ form.publication_year.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_total_copies">Total Copies *</label>
+                        {{ form.total_copies }}{{ form.total_copies.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_available_copies">Available Copies *</label>
+                        {{ form.available_copies }}{{ form.available_copies.errors }}
+                    </div>
+                    <div class="field full">
+                        <label for="id_description">Description</label>
+                        {{ form.description }}{{ form.description.errors }}
+                    </div>
+                </div>
+                <button type="submit">Add Book</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2 style="margin-bottom: 14px;">Add Category Option</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_category">
+                <div class="field">
+                    <label for="id_name">Category Name *</label>
+                    {{ category_form.name }}{{ category_form.name.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_description">Description</label>
+                    {{ category_form.description }}{{ category_form.description.errors }}
+                </div>
+                <button type="submit">Add Category</button>
+            </form>
+
+            <div class="cat-tags">
+                {% for cat in categories %}
+                    <span class="cat-tag">{{ cat.name }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Available Book Records</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>ISBN</th>
+                        <th>Category</th>
+                        <th>Genre / Type</th>
+                        <th>Total Copies</th>
+                        <th>Available</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td><strong>{{ book.title }}</strong></td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.isbn }}</td>
+                        <td>{{ book.category|default:"Not assigned" }}</td>
+                        <td><span class="genre-pill">{{ book.get_genre_display }}</span></td>
+                        <td>{{ book.total_copies }}</td>
+                        <td>{{ book.available_copies }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">No books added yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
