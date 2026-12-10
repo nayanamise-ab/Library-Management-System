@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members &amp; Portal Invite Codes — Library Management System</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #faf7f0; color: #1c2e22; padding: 26px 20px; }
+        .container { max-width: 1200px; margin: auto; }
+        .back { color: #14532d; font-weight: 700; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 14px; }
+        h1 { font-family: Georgia, serif; color: #0d331f; margin-bottom: 14px; }
+        .msg { background: #dcfce7; border: 1px solid #86efac; color: #14532d; padding: 12px 15px; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1.35fr; gap: 20px; }
+        .panel { background: #fff; border: 1px solid #e7e0cf; border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+        .field { margin-bottom: 11px; }
+        label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 9px 11px; border: 1px solid #d6d3c9; border-radius: 8px; font-size: 13px; }
+        .errorlist { list-style: none; color: #b91c1c; font-size: 12px; padding: 0; margin: 4px 0 0; }
+        .btn { background: #14532d; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+        .btn-gold { background: #eab308; color: #0d331f; }
+        .btn-xs { border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-copy { background: #e0f2fe; color: #0369a1; }
+        .btn-toggle { background: #fef3c7; color: #92400e; }
+        .btn-del { background: #fee2e2; color: #b91c1c; }
+        .code-chip {
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .pill { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+        .pill-ok { background: #dcfce7; color: #166534; }
+        .pill-off { background: #fee2e2; color: #991b1b; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 9px 8px; border-bottom: 1px solid #f1ece0; text-align: left; }
+        th { color: #64748b; font-size: 11px; text-transform: uppercase; }
+        @media(max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back" href="{% url 'librarian_dashboard' %}">← Back to Librarian Dashboard</a>
+    <h1>Members &amp; Portal Invite Codes</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="msg">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Portal Invite Code Generator -->
+    <div class="grid-2" id="invite-codes">
+        <div class="panel">
+            <h2 style="margin-bottom:6px; font-family:Georgia,serif; color:#0d331f;">Create Portal Invite Code</h2>
+            <p style="font-size:13px; color:#64748b; margin-bottom:14px;">Generate single-use or multi-use invite codes for Staff or Librarian sign-ups.</p>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_invite">
+                <div class="field">
+                    <label for="id_role">Target Portal Role *</label>
+                    {{ invite_form.role }}{{ invite_form.role.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_code">Custom Code (leave blank to auto-generate)</label>
+                    {{ invite_form.code }}{{ invite_form.code.errors }}
+                </div>
+                <div class="field">
+                    <label for="id_max_uses">Max Uses (1 = single-use, 0 = unlimited)</label>
+                    {{ invite_form.max_uses }}{{ invite_form.max_uses.errors }}
+                </div>
+                <button class="btn btn-gold" type="submit">Generate Invite Code</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2 style="margin-bottom:12px; font-family:Georgia,serif; color:#0d331f;">Active &amp; Recent Invite Codes ({{ invite_codes|length }})</h2>
+            {% if invite_codes %}
+            <table>
+                <thead><tr><th>Code</th><th>Role</th><th>Uses</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    {% for inv in invite_codes %}
+                    <tr>
+                        <td>
+                            <span class="code-chip">{{ inv.code }}</span>
+                            <button type="button" class="btn-xs btn-copy" onclick="navigator.clipboard.writeText('{{ inv.code }}'); this.textContent='Copied';">Copy</button>
+                        </td>
+                        <td>{{ inv.get_role_display }}</td>
+                        <td>
+                            {% if inv.max_uses == 0 %}
+                                {{ inv.used_count }} / ∞
+                            {% else %}
+                                {{ inv.used_count }} / {{ inv.max_uses }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if inv.is_active %}
+                                <span class="pill pill-ok">Active</span>
+                            {% else %}
+                                <span class="pill pill-off">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td style="white-space:nowrap;">
+                            <form method="POST" action="{% url 'toggle_invite_code' inv.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-xs btn-toggle">{% if inv.is_active %}Revoke{% else %}Activate{% endif %}</button>
+                            </form>
+                            <form method="POST" action="{% url 'delete_invite_code' inv.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-xs btn-del">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color:#64748b; font-size:13px;">No custom invite codes generated yet. Use the form to create one.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="panel">
+            <h2 style="margin-bottom:12px;">Provision Staff / Librarian Account</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_member">
+                <div class="field">
+                    <label>Role</label>
+                    <select name="role_code">
+                        <option value="STAFF">Staff</option>
+                        <option value="LIBRARIAN">Librarian</option>
+                    </select>
+                </div>
+                <div class="field"><label>First Name *</label>{{ form.first_name }}{{ form.first_name.errors }}</div>
+                <div class="field"><label>Last Name</label>{{ form.last_name }}</div>
+                <div class="field"><label>Username *</label>{{ form.username }}{{ form.username.errors }}</div>
+                <div class="field"><label>Staff / Employee ID</label>{{ form.identifier }}</div>
+                <div class="field"><label>Department</label>{{ form.department }}</div>
+                <div class="field"><label>Email</label>{{ form.email }}</div>
+                <div class="field"><label>Password *</label>{{ form.password }}{{ form.password.errors }}</div>
+                <div class="field"><label>Confirm Password *</label>{{ form.confirm_password }}{{ form.confirm_password.errors }}</div>
+                <button class="btn" type="submit">Create Account</button>
+            </form>
+        </div>
+
+        <div>
+            <div class="panel">
+                <h2 style="margin-bottom:12px;">Registered Students ({{ students.paginator.count }})</h2>
+                <table>
+                    <thead><tr><th>USN</th><th>Name</th><th>Department</th><th>Email</th></tr></thead>
+                    <tbody>
+                        {% for s in students %}
+                        <tr>
+                            <td><strong>{{ s.student_id|default:s.user.username }}</strong></td>
+                            <td>{{ s.user.get_full_name|default:s.user.username }}</td>
+                            <td>{{ s.department|default:"-" }}</td>
+                            <td>{{ s.user.email|default:"-" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4">No students registered yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% if students.has_other_pages %}
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:13px;">
+                    <span>Page {{ students.number }} of {{ students.paginator.num_pages }}</span>
+                    <div style="display:flex; gap:8px;">
+                        {% if students.has_previous %}
+                            <a class="back" style="margin:0;" href="?page={{ students.previous_page_number }}">← Previous</a>
+                        {% endif %}
+                        {% if students.has_next %}
+                            <a class="back" style="margin:0;" href="?page={{ students.next_page_number }}">Next →</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="panel">
+                <h2 style="margin-bottom:12px;">Staff &amp; Librarians ({{ staff_members|length }})</h2>
+                <table>
+                    <thead><tr><th>Username</th><th>Role</th><th>ID</th><th>Department</th></tr></thead>
+                    <tbody>
+                        {% for m in staff_members %}
+                        <tr>
+                            <td><strong>{{ m.user.username }}</strong></td>
+                            <td>{{ m.get_role_display }}</td>
+                            <td>{{ m.staff_id|default:"-" }}</td>
+                            <td>{{ m.department|default:"-" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% if students.has_other_pages %}
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:13px;">
+                    <span>Page {{ students.number }} of {{ students.paginator.num_pages }}</span>
+                    <div style="display:flex; gap:8px;">
+                        {% if students.has_previous %}
+                            <a class="back" style="margin:0;" href="?page={{ students.previous_page_number }}">← Previous</a>
+                        {% endif %}
+                        {% if students.has_next %}
+                            <a class="back" style="margin:0;" href="?page={{ students.next_page_number }}">Next →</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

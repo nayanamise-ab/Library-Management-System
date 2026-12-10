@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quarterly Book Audit — Library Management System</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #faf7f0; color: #1c2e22; padding: 26px 20px; }
+        .container { max-width: 1180px; margin: auto; }
+        .back { color: #14532d; font-weight: 700; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 14px; }
+        h1 { font-family: Georgia, serif; color: #0d331f; font-size: 30px; margin-bottom: 6px; }
+        .sub { color: #5c6f62; margin-bottom: 20px; font-size: 14px; }
+        .msg { background: #dcfce7; border: 1px solid #86efac; color: #14532d; padding: 12px 15px; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
+        .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+        .kpi { background: #fff; border: 1px solid #e7e0cf; border-radius: 14px; padding: 18px; }
+        .kpi h3 { font-size: 12px; color: #64748b; text-transform: uppercase; }
+        .kpi .val { font-family: Georgia, serif; font-size: 28px; color: #0d331f; margin-top: 4px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; }
+        .panel { background: #fff; border: 1px solid #e7e0cf; border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+        .panel h2 { font-family: Georgia, serif; font-size: 19px; color: #0d331f; margin-bottom: 14px; }
+        .field { margin-bottom: 12px; }
+        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d6d3c9; border-radius: 8px; font-size: 14px; }
+        .btn { background: #14532d; color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; font-size: 13px; }
+        .btn-gold { background: #eab308; color: #0d331f; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 8px; border-bottom: 1px solid #f1ece0; text-align: left; }
+        th { color: #64748b; font-size: 11px; text-transform: uppercase; }
+        .pill { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+        .pill-ok { background: #dcfce7; color: #166534; }
+        .pill-warn { background: #fee2e2; color: #991b1b; }
+        .filter-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+        .filter-bar select, .filter-bar input { width: auto; }
+        @media(max-width: 900px) { .grid-2, .kpis { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back" href="{% url 'librarian_dashboard' %}">← Back to Librarian Dashboard</a>
+    <h1>Quarterly Book Audit ({{ selected_quarter }} {{ selected_year }})</h1>
+    <p class="sub">Verify physical shelf stock each quarter, flag missing or damaged copies, and export quarterly audit logs.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="msg">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form class="filter-bar" method="GET">
+        <label style="margin:0;">Quarter:</label>
+        <select name="quarter">
+            <option value="Q1" {% if selected_quarter == 'Q1' %}selected{% endif %}>Q1 (Jan–Mar)</option>
+            <option value="Q2" {% if selected_quarter == 'Q2' %}selected{% endif %}>Q2 (Apr–Jun)</option>
+            <option value="Q3" {% if selected_quarter == 'Q3' %}selected{% endif %}>Q3 (Jul–Sep)</option>
+            <option value="Q4" {% if selected_quarter == 'Q4' %}selected{% endif %}>Q4 (Oct–Dec)</option>
+        </select>
+        <label style="margin:0;">Year:</label>
+        <input type="number" name="year" value="{{ selected_year }}" style="width:100px;">
+        <button type="submit" class="btn">View Quarter</button>
+        <a class="btn btn-gold" href="{% url 'export_report_csv' 'AUDITS' %}">Export Audit CSV</a>
+    </form>
+
+    <div class="kpis">
+        <div class="kpi"><h3>Books Audited ({{ selected_quarter }})</h3><div class="val">{{ audited_count }} / {{ total_books_count }}</div></div>
+        <div class="kpi"><h3>Pending This Quarter</h3><div class="val">{{ unaudited_books|length }}</div></div>
+        <div class="kpi"><h3>Discrepancies Found</h3><div class="val">{{ discrepancy_count }}</div></div>
+    </div>
+
+    <div class="grid-2">
+        <div class="panel">
+            <h2>Record Quarterly Audit</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="field"><label>Quarter</label>{{ form.quarter }}</div>
+                <div class="field"><label>Audit Year</label>{{ form.audit_year }}</div>
+                <div class="field"><label>Book *</label>{{ form.book }}</div>
+                <div class="field"><label>Expected Copies *</label>{{ form.expected_copies }}</div>
+                <div class="field"><label>Verified Physical Copies *</label>{{ form.verified_copies }}</div>
+                <div class="field"><label>Damaged Copies</label>{{ form.damaged_copies }}</div>
+                <div class="field"><label>Remarks</label>{{ form.remarks }}</div>
+                <button type="submit" class="btn">Save Audit Entry</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>{{ selected_quarter }} {{ selected_year }} Audit Log</h2>
+            {% if audits %}
+            <table>
+                <thead><tr><th>Book</th><th>Expected / Verified</th><th>Missing / Damaged</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for a in audits %}
+                    <tr>
+                        <td><strong>{{ a.book.title }}</strong><div style="font-size:11px;color:#64748b;">{{ a.remarks|default:"-" }}</div></td>
+                        <td>{{ a.expected_copies }} / {{ a.verified_copies }}</td>
+                        <td>{{ a.missing_copies }} missing · {{ a.damaged_copies }} damaged</td>
+                        <td>
+                            {% if a.status == 'DISCREPANCY' %}
+                                <span class="pill pill-warn">Discrepancy</span>
+                            {% else %}
+                                <span class="pill pill-ok">Verified OK</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if audits.has_other_pages %}
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:13px;">
+                <span>Page {{ audits.number }} of {{ audits.paginator.num_pages }}</span>
+                <div style="display:flex; gap:8px;">
+                    {% if audits.has_previous %}
+                        <a class="back" style="margin:0;" href="?quarter={{ selected_quarter }}&year={{ selected_year }}&page={{ audits.previous_page_number }}">← Previous</a>
+                    {% endif %}
+                    {% if audits.has_next %}
+                        <a class="back" style="margin:0;" href="?quarter={{ selected_quarter }}&year={{ selected_year }}&page={{ audits.next_page_number }}">Next →</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            {% else %}
+            <p style="color:#64748b; font-size:13px;">No books audited yet for {{ selected_quarter }} {{ selected_year }}.</p>
+            {% endif %}
+
+            {% if unaudited_books %}
+            <h3 style="margin-top:20px; font-size:15px;">Books Not Yet Audited in {{ selected_quarter }} {{ selected_year }}:</h3>
+            <ul style="margin-top:8px; padding-left:18px; font-size:13px; color:#475569;">
+                {% for b in unaudited_books %}
+                    <li>{{ b.title }} ({{ b.total_copies }} total copies)</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<script>
+    const bookCounts = {
+        {% for b in all_books %}
+        "{{ b.id }}": {{ b.total_copies }},
+        {% endfor %}
+    };
+    const bookSelect = document.getElementById('id_book');
+    const expectedInput = document.getElementById('id_expected_copies');
+    if (bookSelect && expectedInput) {
+        bookSelect.addEventListener('change', function () {
+            if (bookCounts[this.value] !== undefined) {
+                expectedInput.value = bookCounts[this.value];
+            }
+        });
+    }
+</script>
+</body>
+</html>
+

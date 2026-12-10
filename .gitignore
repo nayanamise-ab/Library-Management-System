@@ -13,8 +13,11 @@ db.sqlite3
 media/
 staticfiles/
 
-# Environment variables
+# Environment variables & secrets
 .env
+.secret_key
+*.sqlite3
+backups/
 
 # IDE
 .idea/

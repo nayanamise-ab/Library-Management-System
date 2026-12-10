@@ -3,68 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Login — Library Management System</title>
+    <title>Student Login — Campus USN Pass</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
             min-height: 100vh;
-            background: linear-gradient(135deg, #f5f3ff 0%, #fff7ed 55%, #eef2ff 100%);
+            background: linear-gradient(135deg, #2e1065 0%, #5b21b6 45%, #ea580c 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 28px 18px;
+            padding: 32px 18px;
+            position: relative;
+            overflow-x: hidden;
             color: #1e1b4b;
         }
-        .card {
+        /* Floating ambient SVG blobs */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .orb-1 { width: 340px; height: 340px; background: #f97316; top: -80px; left: -60px; }
+        .orb-2 { width: 380px; height: 380px; background: #a855f7; bottom: -100px; right: -80px; }
+
+        .student-stage {
             width: 100%;
-            max-width: 470px;
-            background: #ffffff;
-            border-radius: 26px;
-            overflow: hidden;
-            border: 1px solid #ede9fe;
-            box-shadow: 0 22px 50px rgba(91, 33, 182, 0.12);
+            max-width: 940px;
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 28px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
         }
-        .hero-banner {
-            background: linear-gradient(130deg, #5b21b6 0%, #7c3aed 55%, #f97316 100%);
-            padding: 28px 28px 20px;
+        /* Left: Live Interactive Campus USN Card + Study Orbit SVG */
+        .campus-showcase {
             color: #ffffff;
-            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
-        .hero-top {
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 15px;
+            border-radius: 999px;
+            width: fit-content;
+        }
+        /* Interactive 3D-feel USN Pass */
+        .usn-pass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 100%);
+            backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 24px 50px rgba(15, 7, 40, 0.35);
+        }
+        .pass-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 18px;
         }
-        .back-link {
-            color: #ede9fe;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .student-pill {
-            background: rgba(255, 255, 255, 0.18);
-            padding: 5px 12px;
+        .pass-badge {
+            background: #fde047;
+            color: #3b0764;
+            padding: 4px 11px;
             border-radius: 999px;
-            font-size: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .pass-usn-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #fed7aa;
             font-weight: 700;
         }
-        .hero-banner h1 {
-            font-size: 26px;
+        .pass-usn-value {
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            font-size: 28px;
             font-weight: 800;
-            margin-top: 8px;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            margin: 4px 0 14px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.25);
         }
-        .hero-banner p {
+        .pass-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+            padding-top: 12px;
+            font-size: 12px;
             color: #f3e8ff;
-            font-size: 14px;
-            margin-top: 4px;
         }
-        .form-body {
-            padding: 30px 32px 32px;
+        @keyframes floatBook {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .study-svg { animation: floatBook 4.5s ease-in-out infinite; align-self: center; }
+
+        /* Right: Rounded Warm Bento Login Card */
+        .login-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 36px 34px;
+            box-shadow: 0 28px 65px rgba(24, 9, 55, 0.32);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .card-header h1 {
+            font-size: 27px;
+            font-weight: 800;
+            color: #3b0764;
+        }
+        .card-header p {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 2px;
         }
         .errorlist {
             list-style: none;
@@ -72,44 +146,61 @@
             border: 1px solid #fecaca;
             color: #991b1b;
             padding: 11px 14px;
-            border-radius: 12px;
+            border-radius: 14px;
             font-size: 13px;
             margin-bottom: 16px;
         }
-        .field { margin-bottom: 16px; }
+        .field { margin-bottom: 17px; }
         .field label {
             display: block;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             color: #4c1d95;
             margin-bottom: 6px;
         }
+        .input-wrap { position: relative; display: flex; align-items: center; }
         .field input {
             width: 100%;
-            padding: 13px 15px;
-            border: 1.5px solid #ddd6fe;
-            border-radius: 14px;
+            padding: 13px 54px 13px 16px;
+            border: 2px solid #ede9fe;
+            border-radius: 16px;
             font-size: 15px;
             background: #faf8ff;
+            color: #1e1b4b;
+            transition: border-color 0.2s, background 0.2s;
         }
         .field input:focus {
             outline: none;
             border-color: #7c3aed;
             background: #ffffff;
         }
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
+        .pw-toggle {
+            position: absolute;
+            right: 12px;
+            background: #ede9fe;
             border: none;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #6d28d9 0%, #ea580c 100%);
-            color: #ffffff;
-            font-size: 15px;
+            color: #5b21b6;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 6px;
         }
-        .submit-btn:hover { opacity: 0.94; }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #6d28d9 0%, #f97316 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
+            box-shadow: 0 12px 26px rgba(109, 40, 217, 0.28);
+            transition: transform 0.15s;
+        }
+        .submit-btn:hover { transform: translateY(-1px); }
         .footer-links {
             margin-top: 22px;
             text-align: center;
@@ -127,43 +218,73 @@
         .switch-pill {
             background: #f5f3ff;
             color: #4c1d95 !important;
-            padding: 6px 12px;
+            padding: 7px 13px;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 600 !important;
         }
+        @media (max-width: 840px) {
+            .student-stage { grid-template-columns: 1fr; max-width: 480px; }
+            .study-svg { display: none; }
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="hero-banner">
-            <div class="hero-top">
-                <a class="back-link" href="{% url 'portal_select' %}">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    All Portals
-                </a>
-                <span class="student-pill">Academic Hub</span>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="student-stage">
+        <section class="campus-showcase">
+            <a class="back-pill" href="{% url 'portal_select' %}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                All Portals
+            </a>
+
+            <div class="usn-pass">
+                <div class="pass-top">
+                    <span class="pass-badge">Digital Library Pass</span>
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <circle cx="14" cy="14" r="13" stroke="#fde047" stroke-width="1.5"/>
+                        <path d="M8 12l6-3 6 3-6 3-6-3z" fill="#fde047"/>
+                        <path d="M10 14.5V18c0 1.2 1.8 2.2 4 2.2s4-1 4-2.2v-3.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="pass-usn-label">Student USN Preview</div>
+                <div class="pass-usn-value" id="liveUsnPreview">YOUR USN</div>
+                <div class="pass-meta">
+                    <span>Portal 03 · Academic Hub</span>
+                    <span>Instant Book Requests &amp; Renewals</span>
+                </div>
             </div>
 
-            <svg viewBox="0 0 280 128" width="260" height="120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Student study desk illustration">
-                <circle cx="212" cy="34" r="18" fill="#fde68a"/>
-                <path d="M212 52 L212 104" stroke="#ffedd5" stroke-width="4" stroke-linecap="round"/>
-                <rect x="194" y="102" width="36" height="8" rx="4" fill="#fdba74"/>
-                <circle cx="96" cy="44" r="16" fill="#fed7aa"/>
-                <path d="M68 84 C68 68 124 68 124 84" fill="#ddd6fe"/>
-                <path d="M74 30 L96 20 L118 30 L96 38 Z" fill="#1e1b4b"/>
-                <path d="M46 94 Q92 78 124 94 Q156 78 202 94 L198 114 Q154 98 124 114 Q94 98 50 114 Z" fill="#ffffff"/>
-                <line x1="124" y1="94" x2="124" y2="114" stroke="#a78bfa" stroke-width="2.5"/>
-                <circle cx="48" cy="34" r="4" fill="#fde68a"/>
-                <circle cx="152" cy="28" r="3.5" fill="#fed7aa"/>
-                <circle cx="164" cy="54" r="2.5" fill="#ffffff" opacity="0.8"/>
+            <svg class="study-svg" viewBox="0 0 320 150" width="295" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Floating student study desk SVG">
+                <circle cx="246" cy="36" r="20" fill="#fde68a"/>
+                <path d="M246 56 L246 118" stroke="#ffedd5" stroke-width="4" stroke-linecap="round"/>
+                <rect x="224" y="116" width="44" height="8" rx="4" fill="#fdba74"/>
+                <circle cx="106" cy="48" r="18" fill="#fed7aa"/>
+                <path d="M74 92 C74 74 138 74 138 92" fill="#ddd6fe"/>
+                <path d="M82 32 L106 20 L130 32 L106 42 Z" fill="#1e1b4b"/>
+                <path d="M48 104 Q100 84 138 104 Q176 84 228 104 L224 128 Q174 110 138 128 Q102 110 52 128 Z" fill="#ffffff"/>
+                <line x1="138" y1="104" x2="138" y2="128" stroke="#a78bfa" stroke-width="3"/>
+                <circle cx="44" cy="34" r="5" fill="#fde68a"/>
+                <circle cx="176" cy="30" r="4" fill="#fed7aa"/>
+                <circle cx="192" cy="58" r="3" fill="#ffffff" opacity="0.8"/>
             </svg>
+        </section>
 
-            <h1>Student Login</h1>
-            <p>Sign in with your USN (e.g. 1KT24IS042) to track books &amp; due dates</p>
-        </div>
+        <section class="login-card">
+            <div class="card-header">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <rect width="48" height="48" rx="16" fill="#f5f3ff"/>
+                    <path d="M12 19l12-6 12 6-12 6-12-6z" fill="#6d28d9"/>
+                    <path d="M16 22v7c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-7" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <h1>Student Login</h1>
+                    <p>Sign in using your registered University Seat Number (USN)</p>
+                </div>
+            </div>
 
-        <div class="form-body">
             {% if form.non_field_errors %}
                 {{ form.non_field_errors }}
             {% endif %}
@@ -172,24 +293,41 @@
                 {% csrf_token %}
                 <div class="field">
                     <label for="id_username">Student USN</label>
-                    {{ form.username }}
+                    <div class="input-wrap">
+                        {{ form.username }}
+                    </div>
                 </div>
                 <div class="field">
                     <label for="id_password">Password</label>
-                    {{ form.password }}
+                    <div class="input-wrap">
+                        {{ form.password }}
+                        <button type="button" class="pw-toggle" onclick="const p=document.getElementById('id_password'); p.type=p.type==='password'?'text':'password'; this.textContent=p.type==='password'?'Show':'Hide';">Show</button>
+                    </div>
                 </div>
-                <button type="submit" class="submit-btn">Enter Student Hub</button>
+                <button type="submit" class="submit-btn">Open My Reading Hub →</button>
             </form>
 
             <div class="footer-links">
-                <div>New student? <a href="{% url 'role_register' 'student' %}">Create Student Account</a></div>
+                <div>New student? <a href="{% url 'role_register' 'student' %}">Register with your USN</a></div>
                 <div class="switch-row">
-                    <a class="switch-pill" href="{% url 'role_login' 'librarian' %}">Librarian Login</a>
-                    <a class="switch-pill" href="{% url 'role_login' 'staff' %}">Staff Login</a>
+                    <a class="switch-pill" href="{% url 'role_login' 'librarian' %}">Librarian Folio</a>
+                    <a class="switch-pill" href="{% url 'role_login' 'staff' %}">Staff Terminal</a>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
+
+    <script>
+        (function () {
+            const usnInput = document.getElementById('id_username');
+            const preview = document.getElementById('liveUsnPreview');
+            if (usnInput && preview) {
+                usnInput.addEventListener('input', function () {
+                    const val = usnInput.value.trim().toUpperCase();
+                    preview.textContent = val || 'YOUR USN';
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
-

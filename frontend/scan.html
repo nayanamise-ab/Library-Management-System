@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Barcode Scan Station — Library Management System</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; min-height: 100vh; padding: 26px 20px; }
+        .container { max-width: 1120px; margin: auto; }
+        .back { display: inline-flex; align-items: center; gap: 6px; color: #38bdf8; text-decoration: none; font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+        .scan-hero {
+            background: linear-gradient(135deg, #060b16 0%, #0f172a 55%, #075985 100%);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 22px;
+        }
+        .scan-hero h1 { font-size: 28px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+        .scan-hero p { color: #94a3b8; font-size: 14px; margin-bottom: 18px; }
+        .scan-form { display: flex; gap: 10px; flex-wrap: wrap; }
+        .scan-form input {
+            flex: 1;
+            min-width: 240px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #38bdf8;
+            background: #060b16;
+            color: #ffffff;
+            font-family: ui-monospace, monospace;
+            font-size: 16px;
+        }
+        .btn {
+            background: #0ea5e9;
+            color: #031525;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-cam { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; }
+        .btn-ok { background: #16a34a; color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+        .panel {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+        }
+        .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
+        .meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; }
+        .meta-box span { display: block; font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+        .meta-box strong { font-size: 15px; color: #0f172a; margin-top: 3px; display: block; }
+        .pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+        .pill-ok { background: #dcfce7; color: #166534; }
+        .pill-warn { background: #fef3c7; color: #92400e; }
+        .pill-due { background: #fee2e2; color: #991b1b; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+        th, td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+        th { color: #64748b; font-size: 11px; text-transform: uppercase; }
+        #camWrap { display: none; margin-top: 16px; }
+        video { width: 100%; max-width: 440px; border-radius: 12px; border: 2px solid #38bdf8; }
+        @media(max-width: 780px) { .meta-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back" href="{% url dashboard_url %}">← Back to Dashboard</a>
+
+    <section class="scan-hero">
+        <h1>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><path d="M7 8v8M11 8v8M15 8v8M18 8v8" stroke="#ffffff" stroke-width="2"/><line x1="5" y1="12" x2="19" y2="12" stroke="#f43f5e" stroke-width="2"/></svg>
+            Code 39 Barcode Scan Station
+        </h1>
+        <p>Scan a Book ISBN or Student USN barcode using a USB scanner or camera to inspect full book, loan, and fine details.</p>
+
+        <form class="scan-form" method="GET" id="scanForm">
+            <input type="text" name="code" id="scanInput" value="{{ code }}" placeholder="Scan or enter Book ISBN / Student USN..." autofocus>
+            <button type="submit" class="btn">Lookup Record</button>
+            <button type="button" class="btn btn-cam" id="camBtn">Use Camera</button>
+        </form>
+
+        <div id="camWrap">
+            <video id="camVideo" autoplay playsinline></video>
+            <div id="camStatus" style="font-size:12px; color:#94a3b8; margin-top:6px;">Point camera at a Code 39 barcode...</div>
+        </div>
+    </section>
+
+    {% if match_type == 'book' %}
+    <section class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+            <div>
+                <span class="pill pill-ok">Book ISBN Match</span>
+                <h2 style="font-size:24px; margin-top:8px;">{{ matched_book.title }}</h2>
+                <p style="color:#475569; margin-top:4px;">by {{ matched_book.author }}</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#fff;">
+                {{ matched_book.qr_svg }}
+                {{ matched_book.barcode_svg }}
+            </div>
+        </div>
+
+        <div class="meta-grid">
+            <div class="meta-box"><span>ISBN</span><strong>{{ matched_book.isbn }}</strong></div>
+            <div class="meta-box"><span>Category &amp; Genre</span><strong>{{ matched_book.category.name|default:"General" }} · {{ matched_book.get_genre_display }}</strong></div>
+            <div class="meta-box"><span>Price (INR)</span><strong>₹{{ matched_book.price_inr }}{% if matched_book.is_foreign_book %} (Foreign){% endif %}</strong></div>
+            <div class="meta-box"><span>Shelf Stock</span><strong>{{ matched_book.available_copies }} / {{ matched_book.total_copies }} available</strong></div>
+        </div>
+
+        <h3 style="margin-top:16px; font-size:16px;">Active Borrowers ({{ book_borrowers|length }})</h3>
+        {% if book_borrowers %}
+        <table>
+            <thead><tr><th>Student USN</th><th>Name</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for b in book_borrowers %}
+                <tr>
+                    <td><strong>{{ b.student.userprofile.student_id|default:b.student.username }}</strong></td>
+                    <td>{{ b.student.get_full_name|default:b.student.username }}</td>
+                    <td>{{ b.due_date }}</td>
+                    <td>
+                        {% if b.status == 'OVERDUE' %}<span class="pill pill-due">Overdue</span>{% else %}<span class="pill pill-warn">Issued</span>{% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="{% url 'return_book' b.id %}">
+                            {% csrf_token %}<button class="btn-ok" type="submit">Mark Returned</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color:#64748b; font-size:13px; margin-top:6px;">All copies are currently on shelves.</p>
+        {% endif %}
+    </section>
+
+    {% elif match_type == 'student' %}
+    <section class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+            <div>
+                <span class="pill pill-ok">Student USN Pass Match</span>
+                <h2 style="font-size:24px; margin-top:8px;">{{ matched_student.user.get_full_name|default:matched_student.user.username }}</h2>
+                <p style="color:#475569; margin-top:4px;">USN: <strong>{{ matched_student.student_id }}</strong> · {{ matched_student.department|default:"Branch not set" }}</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#fff;">
+                {{ matched_student.qr_svg }}
+                {{ matched_student.barcode_svg }}
+            </div>
+        </div>
+
+        <div class="meta-grid">
+            <div class="meta-box"><span>USN</span><strong>{{ matched_student.student_id }}</strong></div>
+            <div class="meta-box"><span>Mail ID</span><strong>{{ matched_student.user.email|default:"Not set" }}</strong></div>
+            <div class="meta-box"><span>Mobile Number</span><strong>{{ matched_student.phone|default:"Not set" }}</strong></div>
+            <div class="meta-box"><span>Pending Fines</span><strong>{{ student_fines|length }} record(s)</strong></div>
+        </div>
+
+        <h3 style="margin-top:16px; font-size:16px;">Quick Issue Book to {{ matched_student.student_id }}</h3>
+        <form method="POST" action="{% url 'circulation_desk' %}" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            {% csrf_token %}
+            <input type="hidden" name="student_usn" value="{{ matched_student.student_id }}">
+            <select name="book" required style="flex:1; min-width:220px; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+                <option value="">Select available book...</option>
+                {% for bk in available_books %}
+                    <option value="{{ bk.id }}">{{ bk.title }} ({{ bk.available_copies }} left)</option>
+                {% endfor %}
+            </select>
+            <input type="date" name="due_date" value="{{ default_due_date }}" required style="padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+            <button type="submit" class="btn-ok" style="padding:10px 18px; font-size:13px;">Issue Now</button>
+        </form>
+
+        <h3 style="margin-top:20px; font-size:16px;">Student Borrowed Books</h3>
+        {% if student_issues %}
+        <table>
+            <thead><tr><th>Book</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for issue in student_issues %}
+                <tr>
+                    <td><strong>{{ issue.book.title }}</strong></td>
+                    <td>{{ issue.due_date }}</td>
+                    <td>
+                        {% if issue.status == 'RETURNED' %}
+                            <span class="pill pill-ok">Returned</span>
+                        {% elif issue.status == 'OVERDUE' %}
+                            <span class="pill pill-due">Overdue</span>
+                        {% else %}
+                            <span class="pill pill-warn">Issued</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if issue.status != 'RETURNED' %}
+                        <form method="POST" action="{% url 'return_book' issue.id %}">
+                            {% csrf_token %}<button class="btn-ok" type="submit">Mark Returned</button>
+                        </form>
+                        {% else %}-{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color:#64748b; font-size:13px; margin-top:6px;">No book issue history for this student.</p>
+        {% endif %}
+
+        {% if student_fines %}
+        <h3 style="margin-top:20px; font-size:16px;">Pending Fines</h3>
+        <table>
+            <thead><tr><th>Book</th><th>Overdue Days</th><th>Amount</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for f in student_fines %}
+                <tr>
+                    <td>{{ f.book_issue.book.title }}</td>
+                    <td>{{ f.overdue_days }}</td>
+                    <td><strong>₹{{ f.fine_amount }}</strong></td>
+                    <td>
+                        <form method="POST" action="{% url 'pay_fine' f.id %}">
+                            {% csrf_token %}<button class="btn-ok" type="submit">Mark Paid</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </section>
+
+    {% elif match_type == 'not_found' %}
+    <section class="panel">
+        <h2>No Match Found for "{{ code }}"</h2>
+        <p style="color:#64748b; margin-top:6px;">No Book ISBN or Student USN matched this code. Check the barcode and try again.</p>
+    </section>
+    {% endif %}
+</div>
+
+<script>
+    (function () {
+        const camBtn = document.getElementById('camBtn');
+        const camWrap = document.getElementById('camWrap');
+        const video = document.getElementById('camVideo');
+        const camStatus = document.getElementById('camStatus');
+        const scanInput = document.getElementById('scanInput');
+        const scanForm = document.getElementById('scanForm');
+        let stream = null;
+
+        if (camBtn) {
+            camBtn.addEventListener('click', async function () {
+                if (!('BarcodeDetector' in window) || !navigator.mediaDevices) {
+                    alert('Live camera BarcodeDetector is not supported in this browser. Use a USB scanner or type the ISBN/USN directly.');
+                    return;
+                }
+                camWrap.style.display = 'block';
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                    video.srcObject = stream;
+                    const detector = new BarcodeDetector({ formats: ['qr_code', 'code_39', 'code_128', 'ean_13'] });
+                    const tick = async () => {
+                        if (!stream) return;
+                        try {
+                            const codes = await detector.detect(video);
+                            if (codes.length > 0) {
+                                scanInput.value = codes[0].rawValue;
+                                stream.getTracks().forEach(t => t.stop());
+                                stream = null;
+                                scanForm.submit();
+                                return;
+                            }
+                        } catch (e) {}
+                        requestAnimationFrame(tick);
+                    };
+                    requestAnimationFrame(tick);
+                } catch (err) {
+                    camStatus.textContent = 'Camera access denied or unavailable.';
+                }
+            });
+        }
+    })();
+</script>
+</body>
+</html>
+

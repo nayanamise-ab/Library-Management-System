@@ -7,56 +7,56 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at top left, #ecfdf5 0%, #f8fafc 45%, #f5f3ff 100%);
-            color: #0f172a;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.14), transparent 40%),
+                radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.14), transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(249, 115, 22, 0.14), transparent 45%),
+                #0b1120;
+            color: #f8fafc;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 36px 20px;
+            padding: 38px 20px;
         }
         .header {
             text-align: center;
-            max-width: 680px;
+            max-width: 700px;
             margin-bottom: 36px;
         }
         .brand-pill {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 8px 18px;
             border-radius: 999px;
             font-size: 13px;
-            font-weight: 600;
-            color: #334155;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            font-weight: 700;
+            color: #e2e8f0;
             margin-bottom: 18px;
+            backdrop-filter: blur(10px);
         }
         .header h1 {
-            font-size: clamp(28px, 4vw, 40px);
+            font-size: clamp(30px, 4vw, 44px);
             font-weight: 800;
             letter-spacing: -0.02em;
             margin-bottom: 10px;
-            color: #0f172a;
+            color: #ffffff;
         }
         .header p {
-            color: #475569;
+            color: #94a3b8;
             font-size: 16px;
             line-height: 1.6;
         }
-        .messages {
-            width: 100%;
-            max-width: 1120px;
-            margin-bottom: 20px;
-        }
+        .messages { width: 100%; max-width: 1140px; margin-bottom: 20px; }
         .msg {
-            background: #eef2ff;
-            border: 1px solid #c7d2fe;
-            color: #3730a3;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #bae6fd;
             padding: 12px 16px;
             border-radius: 12px;
             font-size: 14px;
@@ -67,100 +67,96 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
             width: 100%;
-            max-width: 1120px;
+            max-width: 1140px;
         }
         .portal-card {
-            background: #ffffff;
-            border-radius: 22px;
-            padding: 28px 26px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+            border-radius: 24px;
+            padding: 26px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .portal-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 22px 44px rgba(15, 23, 42, 0.11);
+        .portal-card:hover { transform: translateY(-6px); }
+
+        /* Card 1: Heritage Librarian Folio */
+        .card-librarian {
+            background: linear-gradient(160deg, #0d331f 0%, #164e30 100%);
+            border: 1.5px solid rgba(234, 179, 8, 0.45);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
         }
+        .card-librarian h2 { font-family: Georgia, serif; color: #fef9c3; }
+        .card-librarian p { color: #bbf7d0; }
+
+        /* Card 2: Cyber Staff Terminal */
+        .card-staff {
+            background: linear-gradient(160deg, #0b1222 0%, #0f172a 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+        }
+        .card-staff h2 { color: #f8fafc; }
+        .card-staff p { color: #94a3b8; }
+
+        /* Card 3: Student Campus USN Pass */
+        .card-student {
+            background: linear-gradient(155deg, #4c1d95 0%, #7c3aed 55%, #ea580c 100%);
+            border: 1.5px solid rgba(253, 224, 71, 0.4);
+            box-shadow: 0 22px 48px rgba(76, 29, 149, 0.45);
+        }
+        .card-student h2 { color: #ffffff; }
+        .card-student p { color: #f3e8ff; }
+
         .svg-stage {
             border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 22px;
+            padding: 16px;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 185px;
-        }
-        .card-librarian .svg-stage {
-            background: linear-gradient(135deg, #103b24 0%, #1e5b3a 100%);
-        }
-        .card-staff .svg-stage {
-            background: linear-gradient(135deg, #1e1b4b 0%, #0369a1 100%);
-        }
-        .card-student .svg-stage {
-            background: linear-gradient(135deg, #5b21b6 0%, #ea580c 100%);
+            height: 175px;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .role-tag {
             display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             padding: 5px 11px;
             border-radius: 999px;
             margin-bottom: 12px;
         }
-        .card-librarian .role-tag { background: #dcfce7; color: #14532d; }
-        .card-staff .role-tag { background: #e0f2fe; color: #075985; }
-        .card-student .role-tag { background: #ede9fe; color: #5b21b6; }
-        .portal-card h2 {
-            font-size: 22px;
-            margin-bottom: 8px;
-            color: #0f172a;
-        }
-        .portal-card p {
-            color: #64748b;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 22px;
-        }
-        .actions {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .card-librarian .role-tag { background: rgba(234, 179, 8, 0.2); color: #fde047; }
+        .card-staff .role-tag { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+        .card-student .role-tag { background: rgba(255, 255, 255, 0.2); color: #fef08a; }
+
+        .portal-card h2 { font-size: 23px; margin-bottom: 8px; }
+        .portal-card p { font-size: 14px; line-height: 1.6; margin-bottom: 22px; }
+        .actions { display: flex; flex-direction: column; gap: 10px; }
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 14px;
             padding: 13px 16px;
             border-radius: 12px;
             transition: opacity 0.2s ease, transform 0.15s ease;
         }
-        .btn:hover { opacity: 0.93; }
-        .btn-librarian { background: #14532d; color: #ffffff; }
-        .btn-staff { background: #0284c7; color: #ffffff; }
-        .btn-student { background: #6d28d9; color: #ffffff; }
+        .btn:hover { opacity: 0.94; transform: translateY(-1px); }
+        .btn-librarian { background: #eab308; color: #0d331f; }
+        .btn-staff { background: #0ea5e9; color: #031525; }
+        .btn-student { background: #ffffff; color: #4c1d95; }
         .btn-ghost {
-            background: #f8fafc;
-            color: #334155;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.09);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             font-size: 13px;
             padding: 10px 14px;
         }
-        .footer-note {
-            margin-top: 28px;
-            font-size: 13px;
-            color: #64748b;
-            text-align: center;
-        }
-        .footer-note a { color: #334155; font-weight: 600; }
         @media (max-width: 960px) {
             .grid { grid-template-columns: 1fr; max-width: 460px; }
         }
@@ -170,14 +166,13 @@
     <header class="header">
         <div class="brand-pill">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M9 7h7M9 11h5" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
             </svg>
             Library Management System
         </div>
         <h1>Select Your Login Portal</h1>
-        <p>Sign in with your assigned role to access your dedicated workspace, tools, and custom dashboard.</p>
+        <p>Three uniquely crafted experiences — choose Librarian, Staff, or Student USN portal.</p>
     </header>
 
     {% if messages %}
@@ -193,29 +188,24 @@
         <article class="portal-card card-librarian">
             <div>
                 <div class="svg-stage">
-                    <svg viewBox="0 0 240 150" width="220" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Librarian bookshelf illustration">
-                        <rect x="20" y="122" width="200" height="10" rx="5" fill="#d4a017" opacity="0.9"/>
+                    <svg viewBox="0 0 240 150" width="220" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Librarian heritage folio illustration">
+                        <rect x="20" y="122" width="200" height="10" rx="5" fill="#eab308"/>
                         <rect x="34" y="46" width="24" height="76" rx="4" fill="#fef3c7"/>
-                        <rect x="38" y="56" width="16" height="6" rx="2" fill="#d97706"/>
-                        <rect x="62" y="34" width="28" height="88" rx="4" fill="#a7f3d0"/>
-                        <rect x="67" y="48" width="18" height="4" rx="2" fill="#065f46"/>
-                        <rect x="67" y="56" width="18" height="4" rx="2" fill="#065f46"/>
+                        <rect x="62" y="34" width="28" height="88" rx="4" fill="#86efac"/>
                         <rect x="94" y="52" width="22" height="70" rx="4" fill="#fde68a"/>
                         <path d="M126 122 L144 40 L166 45 L148 122 Z" fill="#6ee7b7"/>
                         <circle cx="188" cy="58" r="24" fill="#14532d" stroke="#facc15" stroke-width="3"/>
                         <path d="M178 58 L185 65 L199 50" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="48" cy="24" r="3" fill="#fde68a" opacity="0.7"/>
-                        <circle cx="208" cy="26" r="4" fill="#a7f3d0" opacity="0.6"/>
                     </svg>
                 </div>
-                <span class="role-tag">Portal 01 · Librarian</span>
+                <span class="role-tag">Heritage Folio · Portal 01</span>
                 <h2>Librarian Login</h2>
-                <p>Heritage command center for catalogue curation, member governance, circulation audits, and financial oversight.</p>
+                <p>Open-ledger archive access for quarterly audits, USD→INR foreign acquisitions, CSV reports &amp; invite codes.</p>
             </div>
             <div class="actions">
                 <a class="btn btn-librarian" href="{% url 'role_login' 'librarian' %}">
                     Enter Librarian Login
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <a class="btn btn-ghost" href="{% url 'role_register' 'librarian' %}">Create Librarian Account</a>
             </div>
@@ -225,28 +215,28 @@
         <article class="portal-card card-staff">
             <div>
                 <div class="svg-stage">
-                    <svg viewBox="0 0 240 150" width="220" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Staff circulation desk illustration">
-                        <rect x="30" y="34" width="116" height="76" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-                        <rect x="42" y="46" width="54" height="10" rx="3" fill="#38bdf8" opacity="0.85"/>
-                        <rect x="42" y="64" width="90" height="8" rx="3" fill="#334155"/>
-                        <rect x="42" y="78" width="70" height="8" rx="3" fill="#334155"/>
-                        <rect x="42" y="92" width="44" height="8" rx="3" fill="#22d3ee"/>
-                        <rect x="160" y="42" width="52" height="78" rx="10" fill="#e0f2fe"/>
-                        <rect x="172" y="54" width="28" height="28" rx="14" fill="#0284c7"/>
-                        <path d="M180 68 L186 74 L196 62" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <rect x="170" y="92" width="32" height="6" rx="3" fill="#0369a1"/>
-                        <rect x="170" y="103" width="22" height="5" rx="2.5" fill="#7dd3fc"/>
-                        <line x1="20" y1="126" x2="220" y2="126" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+                    <svg viewBox="0 0 240 150" width="220" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Staff HUD terminal illustration">
+                        <rect x="26" y="30" width="120" height="82" rx="10" fill="#060b16" stroke="#38bdf8" stroke-width="2"/>
+                        <rect x="38" y="42" width="54" height="10" rx="3" fill="#38bdf8"/>
+                        <rect x="38" y="60" width="90" height="8" rx="3" fill="#1e293b"/>
+                        <rect x="38" y="74" width="70" height="8" rx="3" fill="#1e293b"/>
+                        <rect x="38" y="90" width="44" height="10" rx="3" fill="#22d3ee"/>
+                        <rect x="158" y="40" width="56" height="80" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                        <line x1="172" y1="54" x2="172" y2="82" stroke="#38bdf8" stroke-width="3"/>
+                        <line x1="181" y1="54" x2="181" y2="82" stroke="#38bdf8" stroke-width="5"/>
+                        <line x1="191" y1="54" x2="191" y2="82" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="200" y1="54" x2="200" y2="82" stroke="#38bdf8" stroke-width="4"/>
+                        <line x1="164" y1="68" x2="208" y2="68" stroke="#f43f5e" stroke-width="2" stroke-dasharray="3 3"/>
                     </svg>
                 </div>
-                <span class="role-tag">Portal 02 · Operations</span>
+                <span class="role-tag">Ops Terminal · Portal 02</span>
                 <h2>Staff Login</h2>
-                <p>High-speed circulation desk for book lookups, low-stock monitoring, overdue tracking, and fine processing.</p>
+                <p>Cyber-operations terminal for rapid ISBN lookup, student USN book issue/return, and fine collection.</p>
             </div>
             <div class="actions">
                 <a class="btn btn-staff" href="{% url 'role_login' 'staff' %}">
                     Enter Staff Login
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <a class="btn btn-ghost" href="{% url 'role_register' 'staff' %}">Create Staff Account</a>
             </div>
@@ -256,27 +246,25 @@
         <article class="portal-card card-student">
             <div>
                 <div class="svg-stage">
-                    <svg viewBox="0 0 240 150" width="220" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Student reading desk illustration">
-                        <circle cx="176" cy="40" r="18" fill="#fed7aa" opacity="0.9"/>
+                    <svg viewBox="0 0 240 150" width="220" height="140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Student campus USN pass illustration">
+                        <circle cx="176" cy="40" r="18" fill="#fde68a"/>
                         <path d="M176 58 L176 116" stroke="#ffedd5" stroke-width="4" stroke-linecap="round"/>
                         <rect x="158" y="116" width="36" height="8" rx="4" fill="#fdba74"/>
                         <path d="M40 104 Q84 86 114 104 Q144 86 188 104 L184 124 Q142 108 114 124 Q86 108 44 124 Z" fill="#ffffff"/>
                         <line x1="114" y1="104" x2="114" y2="124" stroke="#c4b5fd" stroke-width="2.5"/>
-                        <circle cx="72" cy="54" r="16" fill="#fde68a"/>
+                        <circle cx="72" cy="54" r="16" fill="#fed7aa"/>
                         <path d="M46 92 C46 76 98 76 98 92" fill="#ddd6fe"/>
                         <path d="M52 40 L72 30 L92 40 L72 48 Z" fill="#1e1b4b"/>
-                        <circle cx="122" cy="42" r="4" fill="#fde68a"/>
-                        <circle cx="138" cy="60" r="3" fill="#fed7aa"/>
                     </svg>
                 </div>
-                <span class="role-tag">Portal 03 · Academic</span>
+                <span class="role-tag">Campus USN Pass · Portal 03</span>
                 <h2>Student Login</h2>
-                <p>Sign in using your USN (e.g. 1KT24IS042) to explore available books, monitor due dates, and check pending fines.</p>
+                <p>Interactive Student USN Pass to request books, renew loans, and monitor due dates.</p>
             </div>
             <div class="actions">
                 <a class="btn btn-student" href="{% url 'role_login' 'student' %}">
                     Enter Student Login
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <a class="btn btn-ghost" href="{% url 'role_register' 'student' %}">Create Student Account</a>
             </div>
@@ -284,4 +272,3 @@
     </main>
 </body>
 </html>
-

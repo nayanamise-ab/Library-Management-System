@@ -8,15 +8,19 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
-            background: linear-gradient(160deg, #f6f2ff 0%, #fffaf5 60%, #f3f4ff 100%);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.1), transparent 35%),
+                radial-gradient(circle at 90% 85%, rgba(249, 115, 22, 0.1), transparent 38%),
+                #f8f5ff;
             color: #1e1b4b;
             min-height: 100vh;
-            padding: 22px 20px 44px;
+            padding: 22px 20px 48px;
         }
-        .shell { max-width: 1180px; margin: 0 auto; }
+        .shell { max-width: 1200px; margin: 0 auto; }
 
         .pill-header {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
             border: 1px solid #ede9fe;
             border-radius: 999px;
             padding: 10px 18px;
@@ -24,8 +28,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            box-shadow: 0 10px 26px rgba(91, 33, 182, 0.07);
+            box-shadow: 0 12px 30px rgba(91, 33, 182, 0.08);
             margin-bottom: 24px;
+            position: sticky;
+            top: 12px;
+            z-index: 25;
         }
         .brand {
             display: flex;
@@ -35,12 +42,7 @@
             color: #4c1d95;
             font-size: 16px;
         }
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .header-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
         .id-chip {
             background: #ede9fe;
             color: #5b21b6;
@@ -49,57 +51,67 @@
             font-size: 12px;
             font-weight: 700;
         }
+        .barcode-pill {
+            display: inline-flex;
+            align-items: center;
+            background: #ffffff;
+            padding: 4px 8px;
+            border-radius: 10px;
+            border: 1px solid #ddd6fe;
+        }
         .signout-pill {
             background: #1e1b4b;
             color: #ffffff;
-            text-decoration: none;
             padding: 7px 14px;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 700;
+            border: none;
+            cursor: pointer;
         }
-        .msg {
-            background: #ede9fe;
+
+        .toast {
+            background: #f5f3ff;
             border: 1px solid #c4b5fd;
+            border-left: 4px solid #6d28d9;
             color: #4c1d95;
             padding: 12px 16px;
             border-radius: 14px;
             font-size: 14px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
+        .toast button { background: none; border: none; color: #5b21b6; font-weight: 800; font-size: 16px; cursor: pointer; }
 
         .hero-bento {
-            background: linear-gradient(125deg, #5b21b6 0%, #7c3aed 52%, #f97316 100%);
-            border-radius: 26px;
-            padding: 30px 34px;
+            background: linear-gradient(125deg, #3b0764 0%, #6d28d9 48%, #f97316 100%);
+            border-radius: 28px;
+            padding: 32px 36px;
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 24px;
             margin-bottom: 24px;
-            box-shadow: 0 18px 40px rgba(109, 40, 217, 0.22);
+            box-shadow: 0 22px 48px rgba(109, 40, 217, 0.24);
         }
-        .hero-bento h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-        .hero-bento p { color: #f3e8ff; font-size: 14px; max-width: 520px; line-height: 1.65; }
-        .search-pill {
-            margin-top: 16px;
-            display: flex;
-            gap: 8px;
-            max-width: 450px;
-        }
+        .hero-bento h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+        .hero-bento p { color: #f3e8ff; font-size: 14px; max-width: 530px; line-height: 1.65; }
+        .search-pill { margin-top: 16px; display: flex; gap: 8px; max-width: 470px; }
         .search-pill input {
             flex: 1;
             border: none;
             border-radius: 999px;
-            padding: 11px 18px;
+            padding: 12px 18px;
             font-size: 14px;
             color: #1e1b4b;
         }
         .search-pill button {
             border: none;
             border-radius: 999px;
-            padding: 11px 20px;
+            padding: 12px 22px;
             background: #1e1b4b;
             color: #ffffff;
             font-weight: 700;
@@ -115,13 +127,15 @@
         .bento-tile {
             background: #ffffff;
             border: 1px solid #ede9fe;
-            border-radius: 20px;
+            border-radius: 22px;
             padding: 20px;
-            box-shadow: 0 8px 20px rgba(91, 33, 182, 0.05);
+            box-shadow: 0 8px 22px rgba(91, 33, 182, 0.05);
+            transition: transform 0.2s ease;
         }
+        .bento-tile:hover { transform: translateY(-4px); }
         .tile-icon {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 14px;
             background: #f5f3ff;
             display: flex;
@@ -129,8 +143,8 @@
             justify-content: center;
             margin-bottom: 12px;
         }
-        .tile-label { font-size: 13px; color: #6b7280; font-weight: 600; }
-        .tile-num { font-size: 28px; font-weight: 800; color: #4c1d95; margin-top: 4px; }
+        .tile-label { font-size: 12px; color: #6b7280; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+        .tile-num { font-size: 30px; font-weight: 800; color: #4c1d95; margin-top: 4px; }
 
         .two-col {
             display: grid;
@@ -141,15 +155,22 @@
         .card {
             background: #ffffff;
             border: 1px solid #ede9fe;
-            border-radius: 22px;
-            padding: 22px;
-            box-shadow: 0 8px 22px rgba(91, 33, 182, 0.04);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 26px rgba(91, 33, 182, 0.05);
+        }
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
         }
         .card h2 {
             font-size: 18px;
             font-weight: 800;
             color: #3b0764;
-            margin-bottom: 14px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -159,38 +180,54 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             padding: 12px 14px;
             background: #faf8ff;
             border-radius: 14px;
             border: 1px solid #ede9fe;
             font-size: 13px;
         }
-        .status-pill {
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-        }
+        .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
         .st-issued { background: #ffedd5; color: #c2410c; }
         .st-overdue { background: #fee2e2; color: #b91c1c; }
         .st-returned { background: #dcfce7; color: #15803d; }
 
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+        .branch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+        .chip-btn {
+            border: 1px solid #ddd6fe;
+            background: #faf8ff;
+            color: #5b21b6;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
         }
+        .chip-btn.active, .chip-btn:hover {
+            background: #6d28d9;
+            color: #ffffff;
+            border-color: #6d28d9;
+        }
+
+        .books-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
         .book-card {
             background: #faf8ff;
             border: 1px solid #ede9fe;
-            border-radius: 18px;
-            padding: 16px;
+            border-radius: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .book-title { font-weight: 700; font-size: 14px; color: #1e1b4b; }
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(109, 40, 217, 0.1);
+        }
+        .book-title { font-weight: 800; font-size: 14px; color: #1e1b4b; }
         .book-author { font-size: 12px; color: #64748b; }
         .book-foot {
             display: flex;
@@ -200,15 +237,21 @@
             font-weight: 700;
             color: #6d28d9;
         }
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+        }
         .empty { text-align: center; padding: 24px 12px; color: #6b7280; font-size: 13px; }
 
-        @media (max-width: 960px) {
+        @media (max-width: 980px) {
             .bento-stats, .books-grid { grid-template-columns: repeat(2, 1fr); }
-            .two-col { grid-template-columns: 1fr; }
+            .two-col, .branch-grid, .contact-form { grid-template-columns: 1fr; }
             .hero-bento { flex-direction: column; align-items: flex-start; }
         }
         @media (max-width: 560px) {
-            .pill-header { border-radius: 20px; flex-direction: column; align-items: flex-start; }
+            .pill-header { border-radius: 20px; flex-direction: column; align-items: flex-start; position: static; }
             .bento-stats, .books-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -233,37 +276,73 @@
                     <span class="id-chip">{{ profile.department }}</span>
                 {% endif %}
                 <span class="id-chip">{{ request.user.get_full_name|default:request.user.username }}</span>
-                <a class="signout-pill" href="{% url 'role_logout' %}">Sign Out</a>
+                <form method="POST" action="{% url 'role_logout' %}" style="margin:0;">
+                    {% csrf_token %}
+                    <button type="submit" class="signout-pill">Sign Out</button>
+                </form>
             </div>
         </header>
 
         {% if messages %}
             {% for message in messages %}
-                <div class="msg">{{ message }}</div>
+                <div class="toast">
+                    <span>{{ message }}</span>
+                    <button type="button" onclick="this.parentElement.remove()">×</button>
+                </div>
             {% endfor %}
+        {% endif %}
+
+        {% if due_soon_issues or my_notifications %}
+        <section class="card" style="margin-bottom:22px; background:linear-gradient(120deg, #fff7ed 0%, #fef3c7 100%); border-color:#fdba74;">
+            <div class="card-head">
+                <h2 style="color:#9a3412;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#ea580c" stroke-width="2"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/></svg>
+                    3-Day Due Date Notifications (Email &amp; Mobile)
+                </h2>
+            </div>
+            <div class="shelf-list">
+                {% for note in my_notifications %}
+                <div class="shelf-row" style="background:#ffffff; border-color:#fed7aa;">
+                    <div>
+                        <strong>{{ note.book_issue.book.title }}</strong>
+                        <div style="font-size:12px; color:#7c2d12; margin-top:2px;">{{ note.message }}</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;">
+                            {% if note.recipient_email %}Email: {{ note.recipient_email }}{% endif %}
+                            {% if note.recipient_email and note.recipient_phone %} · {% endif %}
+                            {% if note.recipient_phone %}Mobile: {{ note.recipient_phone }}{% endif %}
+                        </div>
+                    </div>
+                    <span class="status-pill st-issued">{{ note.get_channel_display }}</span>
+                </div>
+                {% empty %}
+                {% for due_issue in due_soon_issues %}
+                <div class="shelf-row" style="background:#ffffff; border-color:#fed7aa;">
+                    <div>
+                        <strong>{{ due_issue.book.title }}</strong> is due on {{ due_issue.due_date }}.
+                    </div>
+                    <span class="status-pill st-issued">Due Soon</span>
+                </div>
+                {% endfor %}
+                {% endfor %}
+            </div>
+        </section>
         {% endif %}
 
         <section class="hero-bento">
             <div>
                 <h1>Happy Reading, {{ request.user.first_name|default:request.user.username }}!</h1>
-                <p>Track your borrowed books, watch upcoming return dates, and explore {{ total_catalogue_books }} titles in the campus library.</p>
+                <p>Track borrowed books, renew loans, receive 3-day email &amp; SMS alerts, and discover branch-tailored books, journals, and exam guides.</p>
                 <form class="search-pill" method="GET">
                     <input type="text" name="q" value="{{ query }}" placeholder="Search available books, authors, or subjects...">
                     <button type="submit">Find Books</button>
                 </form>
             </div>
-            <svg viewBox="0 0 260 140" width="240" height="130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Student reading desk illustration">
-                <circle cx="204" cy="34" r="18" fill="#fde68a"/>
-                <path d="M204 52 L204 108" stroke="#ffedd5" stroke-width="4" stroke-linecap="round"/>
-                <rect x="184" y="106" width="40" height="8" rx="4" fill="#fdba74"/>
-                <circle cx="84" cy="44" r="16" fill="#fed7aa"/>
-                <path d="M56 84 C56 68 112 68 112 84" fill="#ddd6fe"/>
-                <path d="M62 30 L84 20 L106 30 L84 38 Z" fill="#1e1b4b"/>
-                <path d="M36 96 Q82 80 114 96 Q146 80 192 96 L188 118 Q144 102 114 118 Q84 102 40 118 Z" fill="#ffffff"/>
-                <line x1="114" y1="96" x2="114" y2="118" stroke="#a78bfa" stroke-width="2.5"/>
-                <circle cx="42" cy="30" r="4" fill="#fde68a"/>
-                <circle cx="146" cy="28" r="3.5" fill="#fed7aa"/>
-            </svg>
+            <div style="background:#ffffff; color:#0f172a; padding:14px 16px; border-radius:20px; display:flex; flex-direction:column; align-items:center; gap:7px; box-shadow:0 14px 30px rgba(0,0,0,0.2);">
+                <div style="font-size:11px; font-weight:800; color:#5b21b6; text-transform:uppercase; letter-spacing:0.08em;">Scannable USN Pass</div>
+                {{ profile.qr_svg }}
+                <div style="font-size:10px; color:#64748b; font-weight:700; text-align:center;">QR: USN · PhNo · Books · Due · Fine</div>
+                {{ profile.barcode_svg }}
+            </div>
         </section>
 
         <section class="bento-stats">
@@ -302,10 +381,12 @@
 
         <section class="two-col">
             <div class="card">
-                <h2>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#6d28d9" stroke-width="2"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#6d28d9" stroke-width="2"/></svg>
-                    My Reading Shelf
-                </h2>
+                <div class="card-head">
+                    <h2>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#6d28d9" stroke-width="2"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#6d28d9" stroke-width="2"/></svg>
+                        My Reading Shelf
+                    </h2>
+                </div>
                 {% if my_issues %}
                 <div class="shelf-list">
                     {% for issue in my_issues %}
@@ -319,7 +400,13 @@
                         {% elif issue.status == 'OVERDUE' %}
                             <span class="status-pill st-overdue">Overdue</span>
                         {% else %}
-                            <span class="status-pill st-issued">Issued</span>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span class="status-pill st-issued">Issued</span>
+                                <form method="POST" action="{% url 'student_renew_book' issue.id %}" style="margin:0;">
+                                    {% csrf_token %}
+                                    <button type="submit" style="border:none; background:#ede9fe; color:#5b21b6; padding:4px 9px; border-radius:999px; font-size:11px; font-weight:700; cursor:pointer;">Renew +7d</button>
+                                </form>
+                            </div>
                         {% endif %}
                     </div>
                     {% endfor %}
@@ -333,10 +420,12 @@
             </div>
 
             <div class="card">
-                <h2>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f97316" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="#f97316" stroke-width="2" stroke-linecap="round"/></svg>
-                    My Pending Fines
-                </h2>
+                <div class="card-head">
+                    <h2>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f97316" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="#f97316" stroke-width="2" stroke-linecap="round"/></svg>
+                        My Pending Fines
+                    </h2>
+                </div>
                 {% if my_fines %}
                 <div class="shelf-list">
                     {% for fine in my_fines %}
@@ -358,15 +447,128 @@
             </div>
         </section>
 
+        <section class="card" style="margin-bottom:24px;">
+            <div class="card-head">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8l-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9L12 2z" stroke="#f97316" stroke-width="2"/></svg>
+                    Recommended For Your Branch ({{ recommendations.branch_label }})
+                </h2>
+            </div>
+            <div class="branch-grid">
+                <div class="book-card">
+                    <div>
+                        <div style="font-weight:800; color:#4c1d95; margin-bottom:8px;">Branch Books</div>
+                        {% if recommendations.books %}
+                            <div class="shelf-list">
+                                {% for b in recommendations.books %}
+                                <div class="shelf-row" style="background:#fff; padding:9px 11px;">
+                                    <div>
+                                        <strong>{{ b.title }}</strong>
+                                        <div style="font-size:11px; color:#64748b;">{{ b.author }}</div>
+                                    </div>
+                                    {% if b.id in held_book_ids and b.id in pending_book_ids %}
+                                    {% elif b.id not in held_book_ids and b.id not in pending_book_ids %}
+                                    <form method="POST" action="{% url 'student_request_book' b.id %}" style="margin:0;">
+                                        {% csrf_token %}
+                                        <button type="submit" style="border:none; background:#6d28d9; color:#fff; padding:5px 9px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Request</button>
+                                    </form>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p style="font-size:12px; color:#6b7280;">No matching textbooks added to inventory yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div>
+                        <div style="font-weight:800; color:#4c1d95; margin-bottom:8px;">Journals &amp; Research Papers</div>
+                        {% if recommendations.journals %}
+                            <div class="shelf-list" style="margin-bottom:10px;">
+                                {% for j in recommendations.journals %}
+                                <div class="shelf-row" style="background:#fff; padding:8px 10px;">
+                                    <span><strong>{{ j.title }}</strong></span>
+                                    <span class="status-pill st-returned">{{ j.available_copies }} left</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <ul style="padding-left:16px; font-size:12px; color:#475569; line-height:1.7;">
+                            {% for cj in recommendations.curated_journals %}
+                                <li>{{ cj }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div>
+                        <div style="font-weight:800; color:#c2410c; margin-bottom:8px;">Competitive Exams</div>
+                        {% if recommendations.exam_books %}
+                            <div class="shelf-list" style="margin-bottom:10px;">
+                                {% for eb in recommendations.exam_books %}
+                                <div class="shelf-row" style="background:#fff; padding:8px 10px;">
+                                    <span><strong>{{ eb.title }}</strong></span>
+                                    <span class="status-pill st-issued">{{ eb.available_copies }} left</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <ul style="padding-left:16px; font-size:12px; color:#475569; line-height:1.7;">
+                            {% for ce in recommendations.curated_exams %}
+                                <li>{{ ce }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" style="margin-bottom:24px;">
+            <div class="card-head">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#6d28d9" stroke-width="2"/><path d="M4 20c1.8-4 5-6 8-6s6.2 2 8 6" stroke="#f97316" stroke-width="2" stroke-linecap="round"/></svg>
+                    Alert Contact &amp; Branch Settings
+                </h2>
+            </div>
+            <form method="POST" action="{% url 'student_update_contact' %}" class="contact-form">
+                {% csrf_token %}
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Mail ID (for 3-day reminders)</label>
+                    <input type="email" name="email" value="{{ request.user.email }}" placeholder="you@college.edu" style="width:100%; padding:10px 12px; border:1.5px solid #ddd6fe; border-radius:12px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Mobile Number (SMS reminders)</label>
+                    <input type="text" name="phone" value="{{ profile.phone }}" placeholder="10-digit mobile number" style="width:100%; padding:10px 12px; border:1.5px solid #ddd6fe; border-radius:12px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Branch / Department</label>
+                    <input type="text" name="department" value="{{ profile.department }}" placeholder="e.g. Information Science, CSE, ECE" style="width:100%; padding:10px 12px; border:1.5px solid #ddd6fe; border-radius:12px;">
+                </div>
+                <button type="submit" style="border:none; background:#6d28d9; color:#fff; padding:11px 18px; border-radius:12px; font-weight:700; cursor:pointer;">Save Contact</button>
+            </form>
+        </section>
+
         <section class="card">
-            <h2>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#6d28d9" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#f97316" stroke-width="2" stroke-linecap="round"/></svg>
-                Explore Available Books {% if query %}— "{{ query }}"{% endif %}
-            </h2>
+            <div class="card-head">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#6d28d9" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#f97316" stroke-width="2" stroke-linecap="round"/></svg>
+                    Explore Available Books {% if query %}— "{{ query }}"{% endif %}
+                </h2>
+                <div class="filter-chips" id="genreFilterChips">
+                    <button type="button" class="chip-btn active" data-genre="ALL">All</button>
+                    <button type="button" class="chip-btn" data-genre="TEXTBOOK">Textbooks</button>
+                    <button type="button" class="chip-btn" data-genre="JOURNAL">Journals</button>
+                    <button type="button" class="chip-btn" data-genre="COMPETITIVE">Competitive</button>
+                    <button type="button" class="chip-btn" data-genre="REFERENCE">Reference</button>
+                </div>
+            </div>
             {% if available_books %}
-            <div class="books-grid">
+            <div class="books-grid" id="exploreBooksGrid">
                 {% for book in available_books %}
-                <article class="book-card">
+                <article class="book-card" data-genre="{{ book.genre }}">
                     <div>
                         <svg width="42" height="42" viewBox="0 0 42 42" fill="none" style="margin-bottom: 8px;">
                             <rect width="42" height="42" rx="12" fill="#ede9fe"/>
@@ -381,6 +583,18 @@
                         <span>{{ book.category.name|default:"General" }}</span>
                         <span>{{ book.available_copies }} available</span>
                     </div>
+                    <div style="margin-top:4px;">
+                        {% if book.id in held_book_ids %}
+                            <span class="status-pill st-issued">Checked Out</span>
+                        {% elif book.id in pending_book_ids %}
+                            <span class="status-pill" style="background:#ede9fe;color:#5b21b6;">Request Pending</span>
+                        {% else %}
+                            <form method="POST" action="{% url 'student_request_book' book.id %}" style="margin:0;">
+                                {% csrf_token %}
+                                <button type="submit" style="width:100%; border:none; background:#6d28d9; color:#fff; padding:8px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">Request Book</button>
+                            </form>
+                        {% endif %}
+                    </div>
                 </article>
                 {% endfor %}
             </div>
@@ -389,6 +603,23 @@
             {% endif %}
         </section>
     </div>
+
+    <script>
+        (function () {
+            const chips = document.querySelectorAll('#genreFilterChips .chip-btn');
+            const cards = document.querySelectorAll('#exploreBooksGrid .book-card');
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    chips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    const target = chip.getAttribute('data-genre');
+                    cards.forEach(function (card) {
+                        const g = card.getAttribute('data-genre');
+                        card.style.display = (target === 'ALL' || g === target) ? '' : 'none';
+                    });
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
-

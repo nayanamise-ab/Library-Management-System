@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book — Library Management System</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #f4f7f4; padding: 28px 18px; color: #26382b; }
+        .container { max-width: 780px; margin: auto; background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+        .back { display: inline-block; margin-bottom: 14px; color: #164c2b; font-weight: 700; text-decoration: none; font-size: 14px; }
+        h1 { color: #164c2b; margin-bottom: 18px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .field { margin-bottom: 12px; }
+        .field.full { grid-column: 1 / -1; }
+        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccd8ce; border-radius: 8px; font-size: 14px; }
+        button { background: #164c2b; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        @media(max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back" href="{% url 'book_list' %}">← Back to Book Management</a>
+    <h1>Edit Book: {{ book.title }}</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="grid-2">
+            <div class="field"><label>Title *</label>{{ form.title }}{{ form.title.errors }}</div>
+            <div class="field"><label>Author *</label>{{ form.author }}{{ form.author.errors }}</div>
+            <div class="field"><label>ISBN *</label>{{ form.isbn }}{{ form.isbn.errors }}</div>
+            <div class="field"><label>Category *</label>{{ form.category }}{{ form.category.errors }}</div>
+            <div class="field"><label>Genre / Journal Type *</label>{{ form.genre }}{{ form.genre.errors }}</div>
+            <div class="field"><label>Publisher</label>{{ form.publisher }}</div>
+            <div class="field"><label>Publication Year</label>{{ form.publication_year }}</div>
+            <div class="field"><label>Total Copies *</label>{{ form.total_copies }}{{ form.total_copies.errors }}</div>
+            <div class="field"><label>Available Copies *</label>{{ form.available_copies }}{{ form.available_copies.errors }}</div>
+            <div class="field"><label>Foreign Book</label>{{ form.is_foreign_book }}</div>
+            <div class="field"><label>Price Currency</label>{{ form.price_currency }}</div>
+            <div class="field"><label>Book Price</label>{{ form.original_price }}</div>
+            <div class="field"><label>USD → INR Rate (₹)</label>{{ form.usd_to_inr_rate }}</div>
+            <div class="field full"><label>Description</label>{{ form.description }}</div>
+        </div>
+        <button type="submit">Save Book Changes</button>
+    </form>
+</div>
+</body>
+</html>
+

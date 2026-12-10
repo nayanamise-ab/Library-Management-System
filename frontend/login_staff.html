@@ -3,254 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Login — Library Management System</title>
+    <title>Staff Login — Circulation Operations Terminal</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
             min-height: 100vh;
-            background-color: #0f172a;
-            background-image: radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px);
-            background-size: 24px 24px;
+            background-color: #050914;
+            background-image:
+                linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+                radial-gradient(circle at 75% 20%, rgba(56, 189, 248, 0.16), transparent 45%);
+            background-size: 36px 36px, 36px 36px, 100% 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 28px 18px;
-            color: #0f172a;
+            padding: 26px 18px;
+            color: #e2e8f0;
         }
-        .shell {
+        .hud-frame {
             width: 100%;
-            max-width: 960px;
-            background: #ffffff;
-            border-radius: 22px;
+            max-width: 1020px;
+            background: rgba(11, 18, 34, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 20px;
+            box-shadow:
+                0 0 0 1px rgba(56, 189, 248, 0.1),
+                0 30px 70px rgba(0, 0, 0, 0.65);
             overflow: hidden;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            box-shadow: 0 28px 60px rgba(2, 6, 23, 0.55);
+            backdrop-filter: blur(12px);
         }
-        .form-side {
-            padding: 42px 38px;
+        .hud-topbar {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 12px 24px;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            font-size: 12px;
         }
-        .back-link {
+        .hud-left-top { display: flex; align-items: center; gap: 14px; }
+        .back-btn {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            color: #0284c7;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 18px;
         }
-        .role-chip {
+        .status-dot {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: #e0f2fe;
-            color: #0369a1;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 6px 12px;
-            border-radius: 8px;
-            width: fit-content;
-            margin-bottom: 14px;
+            color: #34d399;
         }
-        .form-side h1 {
+        .dot-ping {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+        .hud-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+        }
+        .scanner-bay {
+            padding: 36px 34px;
+            background: linear-gradient(155deg, rgba(14, 116, 144, 0.16) 0%, rgba(15, 23, 42, 0.6) 100%);
+            border-right: 1px solid rgba(56, 189, 248, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .bay-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            color: #67e8f9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: ui-monospace, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            width: fit-content;
+            margin-bottom: 16px;
+        }
+        .scanner-bay h2 {
             font-size: 28px;
             font-weight: 800;
-            color: #0f172a;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .scanner-bay p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .svg-console {
+            margin: 22px 0;
+            display: flex;
+            justify-content: center;
+        }
+        @keyframes scanLine {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(34px); }
+        }
+        .laser-beam { animation: scanLine 2.4s ease-in-out infinite; }
+        .ops-chips {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .ops-chip {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-bay {
+            padding: 40px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #0b1222;
+        }
+        .auth-bay h1 {
+            font-size: 27px;
+            font-weight: 800;
+            color: #f8fafc;
             margin-bottom: 6px;
         }
-        .subtitle {
-            color: #64748b;
+        .auth-sub {
+            color: #94a3b8;
             font-size: 14px;
             margin-bottom: 24px;
         }
         .errorlist {
             list-style: none;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            color: #fca5a5;
             padding: 11px 14px;
             border-radius: 10px;
             font-size: 13px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
-        .field { margin-bottom: 16px; }
+        .field { margin-bottom: 18px; }
         .field label {
             display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 6px;
+            font-family: ui-monospace, monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 7px;
         }
+        .input-box { position: relative; display: flex; align-items: center; }
         .field input {
             width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid #cbd5e1;
+            padding: 13px 54px 13px 14px;
+            background: #060b16;
+            border: 1.5px solid #1e293b;
             border-radius: 10px;
+            color: #f8fafc;
             font-size: 15px;
-            background: #f8fafc;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
+        .field input::placeholder { color: #475569; }
         .field input:focus {
             outline: none;
-            border-color: #0284c7;
-            background: #ffffff;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+        }
+        .pw-btn {
+            position: absolute;
+            right: 12px;
+            background: #1e293b;
+            border: none;
+            color: #94a3b8;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
         }
         .submit-btn {
             width: 100%;
             padding: 14px;
             border: none;
             border-radius: 10px;
-            background: linear-gradient(135deg, #1e1b4b 0%, #0284c7 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+            color: #031525;
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: 0.03em;
             cursor: pointer;
-            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 12px 26px rgba(6, 182, 212, 0.28);
         }
-        .submit-btn:hover { opacity: 0.94; }
-        .links {
+        .submit-btn:hover { filter: brightness(1.06); }
+        .hud-footer {
             margin-top: 22px;
             padding-top: 16px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #1e293b;
+            font-size: 13px;
+            color: #94a3b8;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            font-size: 13px;
+            gap: 12px;
         }
-        .links a { color: #0284c7; font-weight: 600; text-decoration: none; }
-        .switch-row { display: flex; gap: 8px; flex-wrap: wrap; }
-        .switch-pill {
-            background: #f1f5f9;
-            color: #334155 !important;
+        .hud-footer a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+        .portal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .portal-tab {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            color: #cbd5e1 !important;
             padding: 6px 12px;
             border-radius: 8px;
             font-size: 12px;
         }
-        .visual-side {
-            background: linear-gradient(160deg, #1e1b4b 0%, #0f172a 55%, #075985 100%);
-            color: #e2e8f0;
-            padding: 42px 34px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .visual-side h2 {
-            color: #ffffff;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-        .visual-side p {
-            color: #94a3b8;
-            font-size: 14px;
-            line-height: 1.65;
-        }
-        .checklist {
-            list-style: none;
-            display: grid;
-            gap: 10px;
-            font-size: 13px;
-            color: #cbd5e1;
-        }
-        .checklist li { display: flex; align-items: center; gap: 9px; }
-        @media (max-width: 820px) {
-            .shell { grid-template-columns: 1fr; }
-            .visual-side { order: -1; padding: 30px 24px; }
+        @media (max-width: 860px) {
+            .hud-grid { grid-template-columns: 1fr; }
+            .scanner-bay { border-right: none; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
         }
     </style>
 </head>
 <body>
-    <div class="shell">
-        <section class="form-side">
-            <a class="back-link" href="{% url 'portal_select' %}">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                All Login Portals
-            </a>
-
-            <div class="role-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                Library Staff Portal
+    <div class="hud-frame">
+        <div class="hud-topbar">
+            <div class="hud-left-top">
+                <a class="back-btn" href="{% url 'portal_select' %}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    PORTAL SELECTOR
+                </a>
+                <span style="color:#475569;">|</span>
+                <span style="color:#94a3b8;">DESK_TERMINAL // COUNTER_01</span>
             </div>
+            <div class="status-dot">
+                <span class="dot-ping"></span>
+                SYSTEM ONLINE
+            </div>
+        </div>
 
-            <h1>Staff Desk Sign In</h1>
-            <p class="subtitle">Sign in to open the split-view Staff Operations Dashboard.</p>
-
-            {% if form.non_field_errors %}
-                {{ form.non_field_errors }}
-            {% endif %}
-
-            <form method="POST" novalidate>
-                {% csrf_token %}
-                <div class="field">
-                    <label for="id_username">Staff Username</label>
-                    {{ form.username }}
+        <div class="hud-grid">
+            <section class="scanner-bay">
+                <div>
+                    <span class="bay-tag">CIRCULATION OPS · PORTAL 02</span>
+                    <h2>Front-Desk Staff Terminal</h2>
+                    <p>Rapid ISBN lookup, student USN book issue &amp; return processing, overdue tracking, and fine collection desk.</p>
                 </div>
-                <div class="field">
-                    <label for="id_password">Password</label>
-                    {{ form.password }}
+
+                <div class="svg-console">
+                    <svg viewBox="0 0 330 190" width="310" height="180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Staff RFID and barcode scanner terminal SVG">
+                        <rect x="14" y="14" width="184" height="134" rx="12" fill="#060b16" stroke="#0ea5e9" stroke-width="2"/>
+                        <rect x="28" y="28" width="84" height="10" rx="4" fill="#38bdf8"/>
+                        <rect x="28" y="48" width="154" height="12" rx="4" fill="#0f172a" stroke="#1e293b"/>
+                        <rect x="34" y="52" width="60" height="4" rx="2" fill="#22d3ee"/>
+                        <rect x="28" y="68" width="154" height="12" rx="4" fill="#0f172a" stroke="#1e293b"/>
+                        <rect x="34" y="72" width="90" height="4" rx="2" fill="#38bdf8" opacity="0.6"/>
+                        <rect x="28" y="88" width="154" height="12" rx="4" fill="#0f172a" stroke="#1e293b"/>
+                        <rect x="34" y="92" width="42" height="4" rx="2" fill="#10b981"/>
+                        <rect x="28" y="112" width="70" height="22" rx="6" fill="#0284c7"/>
+                        <rect x="108" y="112" width="74" height="22" rx="6" fill="#1e293b"/>
+                        <!-- Barcode scanner pad -->
+                        <rect x="214" y="28" width="102" height="120" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                        <rect x="228" y="44" width="74" height="52" rx="8" fill="#020617" stroke="#1e293b"/>
+                        <line x1="238" y1="54" x2="238" y2="86" stroke="#38bdf8" stroke-width="3"/>
+                        <line x1="247" y1="54" x2="247" y2="86" stroke="#38bdf8" stroke-width="5"/>
+                        <line x1="257" y1="54" x2="257" y2="86" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="266" y1="54" x2="266" y2="86" stroke="#38bdf8" stroke-width="4"/>
+                        <line x1="276" y1="54" x2="276" y2="86" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="286" y1="54" x2="286" y2="86" stroke="#38bdf8" stroke-width="4"/>
+                        <line class="laser-beam" x1="224" y1="53" x2="306" y2="53" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="228" y="108" width="74" height="8" rx="4" fill="#0ea5e9"/>
+                        <rect x="228" y="124" width="48" height="6" rx="3" fill="#334155"/>
+                        <line x1="20" y1="168" x2="310" y2="168" stroke="#0ea5e9" stroke-width="2" stroke-opacity="0.35"/>
+                    </svg>
                 </div>
-                <button type="submit" class="submit-btn">Open Staff Workspace</button>
-            </form>
 
-            <div class="links">
-                <span>New staff member? <a href="{% url 'role_register' 'staff' %}">Create Staff Account</a></span>
-                <div class="switch-row">
-                    <a class="switch-pill" href="{% url 'role_login' 'librarian' %}">Librarian Login</a>
-                    <a class="switch-pill" href="{% url 'role_login' 'student' %}">Student Login</a>
+                <div class="ops-chips">
+                    <div class="ops-chip">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/></svg>
+                        USN Quick Issue
+                    </div>
+                    <div class="ops-chip">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/></svg>
+                        Auto-Fine Desk
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="visual-side">
-            <div>
-                <h2>Fast Front-Desk Operations</h2>
-                <p>Built for circulation counter staff to inspect active loans, search ISBNs in real time, and spot low-copy titles.</p>
-            </div>
+            <section class="auth-bay">
+                <h1>Staff Login</h1>
+                <p class="auth-sub">Authenticate to open the Circulation Operations Workspace.</p>
 
-            <div style="margin: 24px 0; display: flex; justify-content: center;">
-                <svg viewBox="0 0 320 200" width="300" height="190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Staff circulation terminal SVG">
-                    <rect x="18" y="20" width="176" height="122" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-                    <rect x="30" y="34" width="76" height="12" rx="4" fill="#0ea5e9"/>
-                    <rect x="30" y="56" width="152" height="10" rx="4" fill="#1e293b"/>
-                    <rect x="30" y="74" width="128" height="10" rx="4" fill="#1e293b"/>
-                    <rect x="30" y="92" width="142" height="10" rx="4" fill="#1e293b"/>
-                    <rect x="30" y="114" width="64" height="14" rx="5" fill="#22d3ee"/>
-                    <!-- Barcode / ISBN badge -->
-                    <rect x="208" y="42" width="92" height="114" rx="12" fill="#e0f2fe"/>
-                    <rect x="224" y="58" width="60" height="40" rx="6" fill="#0f172a"/>
-                    <line x1="234" y1="66" x2="234" y2="90" stroke="#38bdf8" stroke-width="3"/>
-                    <line x1="242" y1="66" x2="242" y2="90" stroke="#38bdf8" stroke-width="5"/>
-                    <line x1="252" y1="66" x2="252" y2="90" stroke="#38bdf8" stroke-width="2"/>
-                    <line x1="260" y1="66" x2="260" y2="90" stroke="#38bdf8" stroke-width="4"/>
-                    <line x1="270" y1="66" x2="270" y2="90" stroke="#38bdf8" stroke-width="3"/>
-                    <line x1="218" y1="78" x2="290" y2="78" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 3"/>
-                    <rect x="224" y="110" width="60" height="8" rx="4" fill="#0284c7"/>
-                    <rect x="224" y="124" width="42" height="7" rx="3.5" fill="#7dd3fc"/>
-                    <line x1="16" y1="170" x2="304" y2="170" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
-                </svg>
-            </div>
+                {% if form.non_field_errors %}
+                    {{ form.non_field_errors }}
+                {% endif %}
 
-            <ul class="checklist">
-                <li>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Instant title, author &amp; ISBN search queue
-                </li>
-                <li>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Active loans &amp; overdue counter alerts
-                </li>
-                <li>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Pending fine collection overview
-                </li>
-            </ul>
-        </section>
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+                    <div class="field">
+                        <label for="id_username">Staff Operator ID / Username</label>
+                        <div class="input-box">
+                            {{ form.username }}
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="id_password">Access Password</label>
+                        <div class="input-box">
+                            {{ form.password }}
+                            <button type="button" class="pw-btn" onclick="const p=document.getElementById('id_password'); p.type=p.type==='password'?'text':'password'; this.textContent=p.type==='password'?'SHOW':'HIDE';">SHOW</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        INITIALIZE STAFF WORKSPACE
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </form>
+
+                <div class="hud-footer">
+                    <span>Have a staff invite code? <a href="{% url 'role_register' 'staff' %}">Create Staff Account</a></span>
+                    <div class="portal-tabs">
+                        <a class="portal-tab" href="{% url 'role_login' 'librarian' %}">Librarian Folio</a>
+                        <a class="portal-tab" href="{% url 'role_login' 'student' %}">Student USN Pass</a>
+                    </div>
+                </div>
+            </section>
+        </div>
     </div>
 </body>
 </html>
-

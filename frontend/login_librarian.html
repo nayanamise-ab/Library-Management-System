@@ -3,246 +3,406 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Librarian Login — Library Management System</title>
+    <title>Librarian Login — Heritage Archive</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
             min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1.08fr 1fr;
-            background: #fdfbf7;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(234, 179, 8, 0.16), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.15), transparent 50%),
+                linear-gradient(145deg, #071e12 0%, #0d331f 55%, #123c25 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 18px;
             color: #1c2e22;
         }
-        .art-panel {
-            background: linear-gradient(155deg, #0d331f 0%, #174d2e 55%, #236841 100%);
+        /* Open Leather Folio Container */
+        .folio-wrap {
+            width: 100%;
+            max-width: 1040px;
+            background: #5c3a21;
+            padding: 14px;
+            border-radius: 26px;
+            box-shadow:
+                0 35px 80px rgba(0, 0, 0, 0.55),
+                inset 0 0 0 2px rgba(234, 179, 8, 0.35);
+            position: relative;
+        }
+        .bookmark-ribbon {
+            position: absolute;
+            top: -8px;
+            left: 56px;
+            width: 34px;
+            height: 74px;
+            background: linear-gradient(180deg, #b91c1c 0%, #991b1b 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+            z-index: 5;
+        }
+        .folio-spread {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            background: #fdf8ee;
+        }
+        /* Center book spine shadow */
+        .folio-spread::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 51.2%;
+            width: 26px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, rgba(60,30,10,0.02) 0%, rgba(60,30,10,0.22) 50%, rgba(60,30,10,0.02) 100%);
+            pointer-events: none;
+            z-index: 3;
+        }
+        /* Left Folio Page — Emerald Velvet & Gold Illumination */
+        .left-page {
+            background: linear-gradient(160deg, #0b2c1a 0%, #14452a 60%, #1c5a37 100%);
             color: #fefce8;
-            padding: 48px;
+            padding: 52px 40px 38px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            overflow: hidden;
+            border-right: 1px solid rgba(234, 179, 8, 0.35);
         }
-        .art-badge {
+        .gold-corner {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+        .corner-tl { top: 16px; left: 16px; }
+        .corner-br { bottom: 16px; right: 20px; transform: rotate(180deg); }
+
+        .crest-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(250, 204, 21, 0.14);
-            border: 1px solid rgba(250, 204, 21, 0.4);
-            color: #fde047;
-            padding: 8px 14px;
+            padding: 7px 14px;
             border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            color: #fde047;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
             width: fit-content;
+            margin-left: 24px;
         }
-        .art-copy h1 {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 36px;
+        .left-page h1 {
+            font-family: Georgia, 'Palatino Linotype', serif;
+            font-size: 34px;
             line-height: 1.2;
-            margin: 22px 0 12px;
+            color: #fef9c3;
+            margin: 22px 0 10px;
         }
-        .art-copy p {
-            color: #d1fae5;
-            font-size: 15px;
+        .left-page p {
+            color: #bbf7d0;
+            font-size: 14px;
             line-height: 1.7;
-            max-width: 440px;
+            max-width: 400px;
         }
-        .art-svg {
-            margin: 24px 0;
+        .lamp-stage {
+            margin: 18px 0;
             display: flex;
             justify-content: center;
         }
-        .art-footer {
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 0.45; }
+        }
+        .lamp-beam { animation: glowPulse 4s ease-in-out infinite; }
+        .folio-quote {
+            border-top: 1px solid rgba(250, 204, 21, 0.28);
+            padding-top: 14px;
+            font-family: Georgia, serif;
+            font-style: italic;
             font-size: 13px;
-            color: #a7f3d0;
+            color: #fde68a;
         }
-        .form-panel {
+
+        /* Right Folio Page — Ruled Ivory Ledger Form */
+        .right-page {
+            background-color: #fdf8ee;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 31px,
+                rgba(180, 155, 110, 0.11) 32px
+            );
+            padding: 42px 42px 36px 48px;
             display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
-            padding: 40px 28px;
         }
-        .login-box {
-            width: 100%;
-            max-width: 420px;
-            background: #ffffff;
-            border: 1px solid #e5e0d5;
-            border-radius: 20px;
-            padding: 36px;
-            box-shadow: 0 20px 45px rgba(13, 51, 31, 0.08);
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
         }
         .back-link {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            color: #174d2e;
+            color: #14532d;
             text-decoration: none;
             font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 20px;
+            font-weight: 700;
         }
-        .login-box h2 {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 28px;
+        .wax-seal {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #991b1b;
+            color: #fef3c7;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 10px rgba(153, 27, 27, 0.3);
+        }
+        .right-page h2 {
+            font-family: Georgia, 'Palatino Linotype', serif;
+            font-size: 29px;
             color: #0d331f;
             margin-bottom: 6px;
         }
         .subtitle {
-            color: #64748b;
+            color: #6b5e4c;
             font-size: 14px;
             margin-bottom: 24px;
         }
         .errorlist {
             list-style: none;
             background: #fef2f2;
-            border: 1px solid #fecaca;
+            border-left: 4px solid #b91c1c;
             color: #991b1b;
-            padding: 12px 14px;
-            border-radius: 10px;
+            padding: 11px 14px;
+            border-radius: 8px;
             font-size: 13px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .field { margin-bottom: 18px; }
         .field label {
             display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #1e3a28;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #14532d;
             margin-bottom: 7px;
+        }
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            color: #856d4b;
+            pointer-events: none;
+            display: flex;
         }
         .field input {
             width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid #d6d3c9;
-            border-radius: 10px;
+            padding: 13px 42px 13px 40px;
+            border: 1.5px solid #d6cbb5;
+            border-radius: 11px;
             font-size: 15px;
-            background: #fdfcf9;
-            transition: border-color 0.2s;
+            background: #ffffff;
+            color: #0f172a;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
         .field input:focus {
             outline: none;
-            border-color: #174d2e;
-            background: #ffffff;
+            border-color: #ca8a04;
+            box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.18);
+        }
+        .toggle-pw {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #6b5e4c;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
         }
         .submit-btn {
             width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #0d331f 0%, #1e633b 100%);
-            color: #ffffff;
+            padding: 14px 18px;
+            border: 1px solid #ca8a04;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0b2c1a 0%, #165232 100%);
+            color: #fef08a;
             font-size: 15px;
             font-weight: 700;
+            letter-spacing: 0.02em;
             cursor: pointer;
-            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 22px rgba(11, 44, 26, 0.28);
+            transition: transform 0.15s, box-shadow 0.2s;
         }
-        .submit-btn:hover { opacity: 0.94; }
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(11, 44, 26, 0.36);
+        }
         .alt-links {
             margin-top: 22px;
-            padding-top: 18px;
-            border-top: 1px solid #ece7dc;
+            padding-top: 16px;
+            border-top: 1px dashed #d6cbb5;
             display: flex;
             flex-direction: column;
             gap: 12px;
             font-size: 13px;
+            color: #5c5142;
         }
-        .alt-links a { color: #174d2e; font-weight: 600; text-decoration: none; }
+        .alt-links a { color: #14532d; font-weight: 700; text-decoration: none; }
         .switch-pills { display: flex; gap: 8px; flex-wrap: wrap; }
         .pill {
             padding: 6px 12px;
             border-radius: 999px;
-            background: #f3f0e6;
-            color: #334155 !important;
+            background: #efe6d5;
+            color: #3f362b !important;
             font-size: 12px;
+            border: 1px solid #ded2bc;
         }
         @media (max-width: 860px) {
-            body { grid-template-columns: 1fr; }
-            .art-panel { padding: 32px 24px; }
+            .folio-spread { grid-template-columns: 1fr; }
+            .folio-spread::after { display: none; }
+            .left-page { padding: 46px 26px 28px; border-right: none; border-bottom: 2px solid #ca8a04; }
+            .right-page { padding: 30px 24px; }
         }
     </style>
 </head>
 <body>
-    <section class="art-panel">
-        <div>
-            <span class="art-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.5 6.4 19.5l1.1-6.3L3 8.9 9 8l3-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-                Chief Librarian Workspace
-            </span>
-            <div class="art-copy">
-                <h1>Curate the Library Archive</h1>
-                <p>Manage book collections, monitor circulation health, oversee student and staff records, and review financial reports from one classic command center.</p>
-            </div>
-        </div>
+    <div class="folio-wrap">
+        <div class="bookmark-ribbon" aria-hidden="true"></div>
+        <div class="folio-spread">
+            <section class="left-page">
+                <svg class="gold-corner corner-tl" viewBox="0 0 48 48" fill="none"><path d="M4 44V12C4 7.5 7.5 4 12 4H44" stroke="#facc15" stroke-width="2.5"/><circle cx="12" cy="12" r="3" fill="#facc15"/></svg>
+                <svg class="gold-corner corner-br" viewBox="0 0 48 48" fill="none"><path d="M4 44V12C4 7.5 7.5 4 12 4H44" stroke="#facc15" stroke-width="2.5"/><circle cx="12" cy="12" r="3" fill="#facc15"/></svg>
 
-        <div class="art-svg">
-            <svg viewBox="0 0 360 230" width="340" height="220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Librarian heritage bookshelf SVG">
-                <rect x="28" y="24" width="304" height="176" rx="14" fill="#0a2617" stroke="#eab308" stroke-width="2" stroke-opacity="0.45"/>
-                <rect x="44" y="102" width="272" height="8" rx="4" fill="#d4a017"/>
-                <rect x="44" y="176" width="272" height="8" rx="4" fill="#d4a017"/>
-                <!-- Top shelf books -->
-                <rect x="56" y="42" width="24" height="60" rx="3" fill="#fef3c7"/>
-                <rect x="84" y="36" width="28" height="66" rx="3" fill="#86efac"/>
-                <rect x="116" y="48" width="20" height="54" rx="3" fill="#fcd34d"/>
-                <rect x="140" y="38" width="26" height="64" rx="3" fill="#a7f3d0"/>
-                <path d="M172 102 L188 42 L210 48 L194 102 Z" fill="#fde68a"/>
-                <!-- Brass lamp -->
-                <path d="M242 64 C242 46 286 46 286 64 Z" fill="#facc15"/>
-                <rect x="262" y="64" width="5" height="32" fill="#eab308"/>
-                <rect x="248" y="94" width="32" height="8" rx="4" fill="#ca8a04"/>
-                <!-- Bottom shelf books + ledger -->
-                <rect x="56" y="120" width="28" height="56" rx="3" fill="#6ee7b7"/>
-                <rect x="88" y="114" width="22" height="62" rx="3" fill="#fef08a"/>
-                <rect x="114" y="126" width="26" height="50" rx="3" fill="#bbf7d0"/>
-                <rect x="156" y="132" width="108" height="44" rx="6" fill="#fdfbf7"/>
-                <rect x="168" y="142" width="40" height="5" rx="2" fill="#14532d"/>
-                <rect x="168" y="152" width="84" height="4" rx="2" fill="#94a3b8"/>
-                <rect x="168" y="161" width="66" height="4" rx="2" fill="#94a3b8"/>
-                <circle cx="294" cy="148" r="18" fill="#14532d" stroke="#facc15" stroke-width="2.5"/>
-                <path d="M287 148 L292 153 L302 142" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </div>
-
-        <p class="art-footer">Authenticated Librarian Portal · Library Management System</p>
-    </section>
-
-    <section class="form-panel">
-        <div class="login-box">
-            <a class="back-link" href="{% url 'portal_select' %}">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                All Login Portals
-            </a>
-
-            <h2>Librarian Sign In</h2>
-            <p class="subtitle">Access the classic Librarian command dashboard.</p>
-
-            {% if form.non_field_errors %}
-                {{ form.non_field_errors }}
-            {% endif %}
-
-            <form method="POST" novalidate>
-                {% csrf_token %}
-                <div class="field">
-                    <label for="id_username">Librarian Username</label>
-                    {{ form.username }}
+                <div>
+                    <span class="crest-pill">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8l-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9L12 2z" stroke="currentColor" stroke-width="2"/></svg>
+                        Heritage Folio · Portal 01
+                    </span>
+                    <h1>Chief Librarian's Reading Room</h1>
+                    <p>Unlock full archive curation, quarterly physical audits, USD-to-INR foreign acquisitions, and member invite governance.</p>
                 </div>
-                <div class="field">
-                    <label for="id_password">Password</label>
-                    {{ form.password }}
-                </div>
-                <button type="submit" class="submit-btn">Sign In to Librarian Dashboard</button>
-            </form>
 
-            <div class="alt-links">
-                <span>New librarian? <a href="{% url 'role_register' 'librarian' %}">Register a Librarian account</a></span>
-                <div class="switch-pills">
-                    <a class="pill" href="{% url 'role_login' 'staff' %}">Switch to Staff Login</a>
-                    <a class="pill" href="{% url 'role_login' 'student' %}">Switch to Student Login</a>
+                <div class="lamp-stage">
+                    <svg viewBox="0 0 360 220" width="330" height="205" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Heritage library dome and banker lamp SVG">
+                        <!-- Library arch window -->
+                        <path d="M56 188V96C56 46 96 14 146 14C196 14 236 46 236 96V188Z" fill="#072013" stroke="#eab308" stroke-width="2" stroke-opacity="0.5"/>
+                        <!-- Bookshelves inside arch -->
+                        <line x1="70" y1="86" x2="222" y2="86" stroke="#ca8a04" stroke-width="4"/>
+                        <line x1="70" y1="138" x2="222" y2="138" stroke="#ca8a04" stroke-width="4"/>
+                        <line x1="60" y1="188" x2="328" y2="188" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Top shelf books -->
+                        <rect x="82" y="42" width="16" height="42" rx="2" fill="#fde68a"/>
+                        <rect x="102" y="34" width="20" height="50" rx="2" fill="#86efac"/>
+                        <rect x="126" y="46" width="15" height="38" rx="2" fill="#fca5a5"/>
+                        <rect x="145" y="38" width="22" height="46" rx="2" fill="#fef08a"/>
+                        <path d="M172 84 L186 38 L206 43 L192 84 Z" fill="#6ee7b7"/>
+                        <!-- Middle shelf books -->
+                        <rect x="78" y="96" width="20" height="40" rx="2" fill="#a7f3d0"/>
+                        <rect x="102" y="102" width="16" height="34" rx="2" fill="#fde047"/>
+                        <rect x="122" y="94" width="22" height="42" rx="2" fill="#fef3c7"/>
+                        <rect x="150" y="100" width="18" height="36" rx="2" fill="#34d399"/>
+                        <!-- Banker lamp glowing beam -->
+                        <polygon class="lamp-beam" points="258,86 322,86 346,184 226,184" fill="url(#lampGlow)"/>
+                        <path d="M254 88 C254 66 318 66 318 88 Z" fill="#16a34a" stroke="#facc15" stroke-width="2"/>
+                        <rect x="284" y="88" width="6" height="90" fill="#eab308"/>
+                        <rect x="262" y="176" width="50" height="10" rx="5" fill="#ca8a04"/>
+                        <!-- Open golden seal ledger -->
+                        <path d="M88 164 Q132 150 154 164 Q176 150 220 164 L216 184 Q174 172 154 184 Q134 172 92 184 Z" fill="#fdfbf7"/>
+                        <circle cx="308" cy="36" r="18" fill="#14532d" stroke="#facc15" stroke-width="2.5"/>
+                        <path d="M301 36 L306 41 L316 30" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="lampGlow" x1="286" y1="86" x2="286" y2="184" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#fde047" stop-opacity="0.55"/>
+                                <stop offset="1" stop-color="#fde047" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
                 </div>
-            </div>
+
+                <p class="folio-quote">“A library is a hospital for the mind — curated with care, audited by the quarter.”</p>
+            </section>
+
+            <section class="right-page">
+                <div class="top-nav">
+                    <a class="back-link" href="{% url 'portal_select' %}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        All Portals
+                    </a>
+                    <span class="wax-seal">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5"/></svg>
+                        ARCHIVE SEAL
+                    </span>
+                </div>
+
+                <h2>Librarian Login</h2>
+                <p class="subtitle">Sign the heritage ledger to open your command center.</p>
+
+                {% if form.non_field_errors %}
+                    {{ form.non_field_errors }}
+                {% endif %}
+
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+                    <div class="field">
+                        <label for="id_username">Librarian Username</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.8-4 5-6 8-6s6.2 2 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            </span>
+                            {{ form.username }}
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="id_password">Archive Passkey</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2"/></svg>
+                            </span>
+                            {{ form.password }}
+                            <button type="button" class="toggle-pw" onclick="const p=document.getElementById('id_password'); p.type=p.type==='password'?'text':'password'; this.textContent=p.type==='password'?'Show':'Hide';">Show</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Unlock Librarian Dashboard
+                    </button>
+                </form>
+
+                <div class="alt-links">
+                    <span>Have a librarian invite code? <a href="{% url 'role_register' 'librarian' %}">Register Librarian</a></span>
+                    <div class="switch-pills">
+                        <a class="pill" href="{% url 'role_login' 'staff' %}">Staff Terminal →</a>
+                        <a class="pill" href="{% url 'role_login' 'student' %}">Student USN Pass →</a>
+                    </div>
+                </div>
+            </section>
         </div>
-    </section>
+    </div>
 </body>
 </html>
-

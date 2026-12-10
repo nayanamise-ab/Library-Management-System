@@ -7,7 +7,7 @@
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background: #f4f7f4; padding: 25px; color: #26382b; }
-        .container { max-width: 1120px; margin: auto; }
+        .container { max-width: 1180px; margin: auto; }
         h1 { color: #164c2b; display: flex; align-items: center; gap: 10px; }
         .panel {
             background: white;
@@ -18,7 +18,7 @@
         }
         .forms-grid {
             display: grid;
-            grid-template-columns: 1.7fr 1fr;
+            grid-template-columns: 1.85fr 1fr;
             gap: 20px;
             align-items: start;
         }
@@ -27,12 +27,22 @@
             grid-template-columns: 1fr 1fr;
             gap: 14px;
         }
-        .field { margin-bottom: 14px; }
+        .field { margin-bottom: 12px; }
         .field.full { grid-column: 1 / -1; }
         .field label { display: block; font-size: 13px; font-weight: 700; color: #1e3a28; margin-bottom: 5px; }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid #ccd8ce;
+            border-radius: 8px;
+            background: #fcfdfc;
+        }
+        .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; margin: 0; }
         input, select, textarea {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border: 1px solid #ccd8ce;
             border-radius: 8px;
             font-size: 14px;
@@ -43,24 +53,39 @@
             border-color: #24723c;
             background: #ffffff;
         }
+        .inr-preview {
+            grid-column: 1 / -1;
+            background: #ecfdf5;
+            border: 1px solid #86efac;
+            color: #14532d;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
         .errorlist { list-style: none; color: #b91c1c; font-size: 12px; margin: 4px 0 0; padding: 0; }
         button {
             background: #24723c;
             color: white;
             border: none;
-            padding: 12px 22px;
+            padding: 11px 20px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
             font-size: 14px;
         }
         button:hover { background: #164c2b; }
-        .cat-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 14px;
+        .btn-sm {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
         }
+        .btn-edit { background: #e0f2fe; color: #0369a1; }
+        .btn-del { background: #fee2e2; color: #b91c1c; border: none; padding: 5px 10px; font-size: 12px; }
+        .cat-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
         .cat-tag {
             background: #ecfdf5;
             border: 1px solid #bbf7d0;
@@ -70,17 +95,17 @@
             font-size: 12px;
             font-weight: 600;
         }
-        .genre-pill {
+        .pill {
             display: inline-block;
-            background: #eef2ff;
-            color: #3730a3;
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 999px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
         }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; font-size: 14px; }
-        th, td { padding: 12px; border-bottom: 1px solid #e3e9e4; text-align: left; }
+        .pill-genre { background: #eef2ff; color: #3730a3; }
+        .pill-foreign { background: #fef3c7; color: #92400e; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; font-size: 13px; }
+        th, td { padding: 11px 10px; border-bottom: 1px solid #e3e9e4; text-align: left; }
         th { background: #164c2b; color: white; }
         .message { background: #dff5e4; padding: 12px 16px; border-radius: 8px; color: #164c2b; margin-bottom: 14px; }
         .back {
@@ -93,9 +118,7 @@
             font-weight: 600;
         }
         .table-wrapper { overflow-x: auto; }
-        @media(max-width: 860px) {
-            .forms-grid, .form-2col { grid-template-columns: 1fr; }
-        }
+        @media(max-width: 900px) { .forms-grid, .form-2col { grid-template-columns: 1fr; } }
         @media(max-width: 600px) { body { padding: 12px; } }
     </style>
 </head>
@@ -108,9 +131,9 @@
 
     <h1>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#164c2b" stroke-width="2"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#164c2b" stroke-width="2"/></svg>
-        Book Management
+        Book Management &amp; Currency Converter
     </h1>
-    <p>Add books with category &amp; genre/journal options, or create new categories.</p>
+    <p>Add books with category, genre/journal type, and automatic USD-to-INR conversion for foreign books.</p>
 
     {% if messages %}
         {% for message in messages %}
@@ -162,6 +185,28 @@
                         <label for="id_available_copies">Available Copies *</label>
                         {{ form.available_copies }}{{ form.available_copies.errors }}
                     </div>
+                    <div class="field">
+                        <label for="id_is_foreign_book">Origin</label>
+                        <div class="checkbox-row">
+                            {{ form.is_foreign_book }}
+                            <span>Foreign Book (auto-convert USD → INR)</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="id_price_currency">Price Currency</label>
+                        {{ form.price_currency }}{{ form.price_currency.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_original_price">Book Price</label>
+                        {{ form.original_price }}{{ form.original_price.errors }}
+                    </div>
+                    <div class="field">
+                        <label for="id_usd_to_inr_rate">USD → INR Rate (₹ per $1)</label>
+                        {{ form.usd_to_inr_rate }}{{ form.usd_to_inr_rate.errors }}
+                    </div>
+                    <div class="inr-preview" id="inrPreview">
+                        Converted Price in INR: ₹0.00
+                    </div>
                     <div class="field full">
                         <label for="id_description">Description</label>
                         {{ form.description }}{{ form.description.errors }}
@@ -196,40 +241,124 @@
     </div>
 
     <div class="panel">
-        <h2>Available Book Records</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+            <h2 style="margin:0;">Available Book Records ({{ books.paginator.count }})</h2>
+            <input type="text" id="bookQuickFilter" placeholder="Filter visible books by title, author, ISBN, category..." style="max-width:340px; padding:9px 13px; border:1px solid #ccd8ce; border-radius:999px; font-size:13px;">
+        </div>
         <div class="table-wrapper">
             <table>
                 <thead>
                     <tr>
                         <th>Title</th>
                         <th>Author</th>
-                        <th>ISBN</th>
+                        <th>ISBN &amp; Barcode</th>
                         <th>Category</th>
                         <th>Genre / Type</th>
-                        <th>Total Copies</th>
-                        <th>Available</th>
+                        <th>Price (INR)</th>
+                        <th>Copies</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for book in books %}
                     <tr>
-                        <td><strong>{{ book.title }}</strong></td>
+                        <td>
+                            <strong>{{ book.title }}</strong>
+                            {% if book.is_foreign_book %}
+                                <span class="pill pill-foreign">Foreign</span>
+                            {% endif %}
+                        </td>
                         <td>{{ book.author }}</td>
-                        <td>{{ book.isbn }}</td>
+                        <td>
+                            <div style="font-size:12px; font-weight:700;">{{ book.isbn }}</div>
+                            <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
+                                {{ book.qr_svg }}
+                                {{ book.barcode_svg }}
+                            </div>
+                        </td>
                         <td>{{ book.category|default:"Not assigned" }}</td>
-                        <td><span class="genre-pill">{{ book.get_genre_display }}</span></td>
-                        <td>{{ book.total_copies }}</td>
-                        <td>{{ book.available_copies }}</td>
+                        <td><span class="pill pill-genre">{{ book.get_genre_display }}</span></td>
+                        <td>
+                            <strong>₹{{ book.price_inr }}</strong>
+                            {% if book.price_currency == 'USD' %}
+                                <div style="font-size: 11px; color: #64748b;">(${{ book.original_price }} @ ₹{{ book.usd_to_inr_rate }})</div>
+                            {% endif %}
+                        </td>
+                        <td>{{ book.available_copies }}/{{ book.total_copies }}</td>
+                        <td style="white-space: nowrap;">
+                            <a class="btn-sm btn-edit" href="{% url 'book_edit' book.id %}">Edit</a>
+                            <form method="POST" action="{% url 'book_delete' book.id %}" style="display:inline;" onsubmit="return confirm('Delete {{ book.title|escapejs }}?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-del">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="7">No books added yet.</td>
+                        <td colspan="8">No books added yet.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
+        {% if books.has_other_pages %}
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px;">
+            <span>Page {{ books.number }} of {{ books.paginator.num_pages }}</span>
+            <div style="display:flex; gap:8px;">
+                {% if books.has_previous %}
+                    <a class="btn-sm btn-edit" href="?page={{ books.previous_page_number }}">← Previous</a>
+                {% endif %}
+                {% if books.has_next %}
+                    <a class="btn-sm btn-edit" href="?page={{ books.next_page_number }}">Next →</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
     </div>
 </div>
+
+<script>
+    (function () {
+        const currencyEl = document.getElementById('id_price_currency');
+        const foreignEl = document.getElementById('id_is_foreign_book');
+        const priceEl = document.getElementById('id_original_price');
+        const rateEl = document.getElementById('id_usd_to_inr_rate');
+        const previewEl = document.getElementById('inrPreview');
+
+        function updatePreview() {
+            const price = parseFloat(priceEl.value || '0') || 0;
+            const rate = parseFloat(rateEl.value || '85') || 85;
+            if (currencyEl.value === 'USD') {
+                foreignEl.checked = true;
+                const inr = (price * rate).toFixed(2);
+                previewEl.textContent = `Foreign Book USD Conversion: $${price.toFixed(2)} × ₹${rate.toFixed(2)} = ₹${inr} INR`;
+            } else {
+                previewEl.textContent = `Converted Price in INR: ₹${price.toFixed(2)} INR`;
+            }
+        }
+
+        foreignEl.addEventListener('change', function () {
+            if (foreignEl.checked && currencyEl.value === 'INR') {
+                currencyEl.value = 'USD';
+            }
+            updatePreview();
+        });
+        currencyEl.addEventListener('change', updatePreview);
+        priceEl.addEventListener('input', updatePreview);
+        rateEl.addEventListener('input', updatePreview);
+        updatePreview();
+
+        const filterInput = document.getElementById('bookQuickFilter');
+        if (filterInput) {
+            filterInput.addEventListener('input', function () {
+                const q = filterInput.value.trim().toLowerCase();
+                document.querySelectorAll('tbody tr').forEach(function (row) {
+                    const txt = row.textContent.toLowerCase();
+                    row.style.display = !q || txt.includes(q) ? '' : 'none';
+                });
+            });
+        }
+    })();
+</script>
 </body>
 </html>
